@@ -29,7 +29,7 @@ export default function PortfolioPage() {
                 <span className="italic text-pine">в разных городах Крыма</span>
               </>
             }
-            text="СИП-панельные и каркасные дома, модули «Префаб», надстройки и пристройки — от «черновой» отделки до «под ключ». Информация актуальна на 2026 год. Приглашаем на экскурсии на готовые объекты — лучше один раз увидеть."
+            text="СИП-панельные и каркасные дома, модули, надстройки и пристройки — от «черновой» до отделки «под ключ». Приглашаем на экскурсии по производству или объекту — лучше один раз увидеть."
           />
         </div>
       </section>
@@ -47,7 +47,9 @@ export default function PortfolioPage() {
                 className="flex flex-col scroll-mt-28 overflow-hidden rounded-sm border border-line bg-card transition-shadow duration-500 hover:shadow-[0_20px_50px_-24px_rgba(15,42,21,0.35)]"
               >
                 {o.image && (
-                  <div className="relative aspect-[16/10] overflow-hidden">
+                  // Все фото объектов приведены к 4:3 (1200x900), поэтому cover
+                  // заполняет рамку целиком без обрезки и полей
+                  <div className="relative aspect-[4/3] overflow-hidden bg-paper-2/60">
                     <Image
                       src={o.image}
                       alt={o.title}

@@ -18,6 +18,41 @@ npm run build     # статическая сборка в папку out/
 npm run preview   # локальный просмотр готового сайта (npx serve out)
 ```
 
+## Заявки с форм на почту
+
+Сайт статический (GitHub Pages), сервера нет, поэтому заявки отправляются
+напрямую из браузера через **Web3Forms** — он пересылает их письмом на вашу почту.
+
+1. Откройте https://web3forms.com, введите e-mail, куда должны приходить заявки.
+2. На этот адрес придёт письмо с **Access Key**.
+3. Создайте в корне файл `.env.local` (шаблон — `.env.example`) и впишите:
+   ```
+   NEXT_PUBLIC_WEB3FORMS_KEY=ваш-ключ
+   ```
+4. Перезапустите `npm run dev` (или `npm run build` для продакшена).
+
+Пока ключ не задан, формы показывают «Не удалось отправить». Для GitHub Pages
+добавьте тот же ключ в **Settings → Secrets and variables → Actions** с именем
+`WEB3FORMS_KEY` — workflow подставит его при сборке.
+
+Код отправки и подробная инструкция — `src/lib/lead.ts`. Ключ публичный (виден
+в исходниках страницы), пароль от почты нигде не хранится.
+
+### Дубль заявок в Telegram (рекомендуется)
+
+mail.ru и yandex.ru часто отбрасывают письма Web3Forms, поэтому заявку стоит
+дублировать в Telegram:
+
+```
+NEXT_PUBLIC_TELEGRAM_BOT_TOKEN=токен-от-@BotFather
+NEXT_PUBLIC_TELEGRAM_CHAT_ID=ваш-chat-id
+```
+
+Токен: @BotFather → `/newbot`. chat_id: написать боту сообщение, затем открыть
+`https://api.telegram.org/bot<ТОКЕН>/getUpdates` и взять `chat.id`.
+Если настроены и почта, и Telegram — заявка уходит в оба канала; форма считает
+отправку успешной, когда сработал хотя бы один.
+
 ## Деплой на GitHub Pages (без VPS, SSH и секретов)
 
 В репозитории лежит готовый workflow `.github/workflows/gh-pages.yml`

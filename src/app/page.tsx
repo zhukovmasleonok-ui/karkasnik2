@@ -1,6 +1,5 @@
 import { Hero, KeyFacts } from '@/components/home/Hero';
 import {
-  Manifesto,
   Founder,
   TechnologiesSection,
   ProcessGallery,
@@ -11,7 +10,9 @@ import {
 } from '@/components/home/sections';
 import { GeographyMap } from '@/components/home/GeographyMap';
 import { FinalCta } from '@/components/home/FinalCta';
-import { pagesMeta } from '@/content/site';
+import { Partners } from '@/components/home/Partners';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { pagesMeta, faq } from '@/content/site';
 
 export const metadata = {
   title: pagesMeta.home.title,
@@ -20,16 +21,15 @@ export const metadata = {
 
 /**
  * Главная в новом ритме: медленный вдумчивый скролл без агрессии.
- * Полноэкранный hero → факты → философия → человек → технологии →
+ * Полноэкранный hero → факты → человек → технологии →
  * процесс в фотографиях → модели → мифы → доверие → география объектов →
- * вопросы → разговор.
+ * вопросы → разговор. «Философия» вынесена в раздел «О компании» (правка 01.12).
  */
 export default function HomePage() {
   return (
     <>
       <Hero />
       <KeyFacts />
-      <Manifesto />
       <Founder />
       <TechnologiesSection />
       <ProcessGallery />
@@ -39,6 +39,19 @@ export default function HomePage() {
       <GeographyMap />
       <FaqSection />
       <FinalCta />
+      <Partners />
+      {/* Структурированные данные: FAQ с главной — вопросы и ответы в выдаче */}
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faq.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        }}
+      />
     </>
   );
 }

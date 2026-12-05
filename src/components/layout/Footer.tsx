@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Phone, Mail, Clock } from 'lucide-react';
 import { Logo } from './Logo';
+import { SocialIcon } from './SocialIcon';
 import { company, nav, technologies, cities } from '@/content/site';
 
 /**
@@ -37,7 +38,7 @@ export function Footer() {
                   aria-label={s.label}
                   className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-[12px] font-bold text-graphite/75 transition-colors hover:border-ember hover:text-graphite"
                 >
-                  {s.label.slice(0, 2)}
+                  <SocialIcon icon={s.icon} className="h-[18px] w-[18px]" />
                 </a>
               ))}
             </div>
@@ -86,6 +87,22 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/sip-paneli-dlya-stroitelstva"
+                  className="text-[14.5px] text-graphite/85 transition-colors hover:text-graphite"
+                >
+                  СИП-панели: что это, цена, минусы
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/karkasnoe-stroitelstvo"
+                  className="text-[14.5px] text-graphite/85 transition-colors hover:text-graphite"
+                >
+                  Каркасное строительство: технология и цены
+                </Link>
+              </li>
             </ul>
           </nav>
 

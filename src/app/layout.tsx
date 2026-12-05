@@ -4,11 +4,12 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { LeadDialogProvider } from '@/components/forms/LeadDialog';
 import { Toaster } from '@/components/ui/toaster';
-import { pagesMeta, company } from '@/content/site';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { pagesMeta, company, siteUrl } from '@/content/site';
 import { asset } from '@/lib/paths';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://xn--80aknigcncfkc7d8byc.xn--p1ai'),
+  metadataBase: new URL(siteUrl),
   title: {
     default: pagesMeta.home.title,
     template: '%s | Строят Крымчане',
@@ -65,6 +66,35 @@ export default function RootLayout({
           </main>
           <Footer />
           <Toaster />
+          {/* Structured data: организация и сайт — невидимый SEO-слой */}
+          <JsonLd
+            data={{
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              name: company.nameFull,
+              url: siteUrl,
+              telephone: company.phone,
+              email: company.email,
+              logo: asset('/logo.svg'),
+              image: asset('/images/hero-aframe.jpg'),
+              address: {
+                '@type': 'PostalAddress',
+                addressCountry: 'RU',
+                addressRegion: 'Республика Крым',
+              },
+              areaServed: { '@type': 'Place', name: company.region },
+              sameAs: company.socials.map((s) => s.href),
+            }}
+          />
+          <JsonLd
+            data={{
+              '@context': 'https://schema.org',
+              '@type': 'WebSite',
+              name: company.name,
+              url: siteUrl,
+              inLanguage: 'ru-RU',
+            }}
+          />
         </LeadDialogProvider>
       </body>
     </html>

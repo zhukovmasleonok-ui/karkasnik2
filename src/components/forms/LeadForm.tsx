@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { CheckCircle2, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { asset } from '@/lib/paths';
+import { sendLead } from '@/lib/lead';
 
 export type LeadFormProps = {
   type: 'consult' | 'callback' | 'quiz' | 'tour' | 'contact' | 'mortgage';
@@ -56,10 +57,16 @@ export function LeadForm({
     setStatus('sending');
     setServerError('');
     try {
-      // Статический GitHub Pages: серверного API нет, заявка никуда не отправляется.
-      // TODO-INTEGRATION: подключить Telegram-бота / Formspree / Web3Forms — сюда
-      // передавать собранные поля (type, name, phone, email, message, source, consent).
-      await new Promise((r) => setTimeout(r, 700)); // имитация отправки
+      // Заявка уходит письмом через Web3Forms (настройка — src/lib/lead.ts).
+      await sendLead({
+        type,
+        source,
+        name: name.trim(),
+        phone: phone.trim(),
+        email: email.trim() || undefined,
+        message: withMessage && !compact ? message.trim() || undefined : defaultMessage,
+        consent,
+      });
       setStatus('success');
     } catch {
       setServerError('Не удалось отправить заявку. Позвоните нам — поможем.');

@@ -30,6 +30,20 @@ function formsOf(p: RealProject): FormKey[] {
   return [...forms];
 }
 
+/** Ярлыки на фото: форма дома (если есть) + все технологии строительства. */
+function photoTags(p: RealProject): string[] {
+  const tags: string[] = [];
+  const form = formsOf(p)[0];
+  if (form === 'aframe') tags.push('А-фрейм');
+  else if (form === 'barnhouse') tags.push('Барнхаус');
+
+  for (const name of p.techNames) {
+    const label = name.replace('Сип', 'СИП');
+    if (!tags.some((t) => t.toLowerCase() === label.toLowerCase())) tags.push(label);
+  }
+  return tags;
+}
+
 const formOptions: { key: FormKey; label: string }[] = [
   { key: 'aframe', label: 'А-фрейм' },
   { key: 'barnhouse', label: 'Барнхаус' },
@@ -239,24 +253,33 @@ export function CatalogClient() {
                     alt={p.imageAlt}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    className="object-contain transition-transform duration-700 group-hover:scale-[1.03]"
                     loading="lazy"
                   />
-                  <span className="absolute left-4 top-4 rounded-full bg-paper/90 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-graphite backdrop-blur-sm">
-                    {formsOf(p)[0] === 'aframe'
-                      ? 'А-фрейм'
-                      : formsOf(p)[0] === 'barnhouse'
-                        ? 'Барнхаус'
-                        : p.techNames[0]}
-                  </span>
+                  <div className="absolute left-4 top-4 flex max-w-[calc(100%-2rem)] flex-wrap gap-1.5">
+                    {photoTags(p).map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full bg-paper/90 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-graphite backdrop-blur-sm"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
                 <div className="mt-5 border-t border-line pt-4">
                   <h3 className="font-display text-[clamp(20px,2vw,24px)] font-medium leading-snug text-graphite">
                     {p.name}
                   </h3>
                   <p className="mt-1.5 text-[13.5px] text-graphite-soft">
-                    {p.area} м² · {p.techNames.join(' / ').toLowerCase()} ·{' '}
-                    {p.kind === 'bath' ? 'баня' : p.kind === 'commercial' ? 'коммерческий' : 'дом'}
+                    {p.area} м2 ·{' '}
+                    {p.kind === 'bath' ? 'баня' : p.kind === 'commercial' ? 'коммерческий объект' : 'дом'}
+                  </p>
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-graphite-soft/85">
+                    <span className="font-semibold text-graphite/70">
+                      {p.techNames.length > 1 ? 'Варианты строительства' : 'Технология'}:
+                    </span>{' '}
+                    {p.techNames.map((n) => n.replace('Сип', 'СИП').toLowerCase()).join(', ')}
                   </p>
                   <div className="mt-3 flex items-baseline justify-between gap-3">
                     <p className="font-display text-[18px] font-semibold text-graphite">
@@ -275,9 +298,13 @@ export function CatalogClient() {
 
       {/* Спокойное примечание под каталогом */}
       <p className="mt-14 max-w-[640px] border-t border-line pt-6 text-[13.5px] leading-relaxed text-graphite-soft">
+        Многие модели можно возвести по нескольким технологиям — каркасной,
+        СИП-панельной или модульной. От выбранного варианта зависят конструктив,
+        цена и срок сборки; планировка и внешний вид дома остаются теми же.
+      </p>
+      <p className="mt-4 max-w-[640px] text-[13.5px] leading-relaxed text-graphite-soft">
         Все цены — с действующего прайса: у каждой модели три уровня готовности
-        («черновая», «предчистовая», «под ключ»). Доставка включена в радиусе
-        100 км от производственной базы в Симферополе. Сметный расчёт и эскизный
+        («черновая», «предчистовая», «под ключ»). Сметный расчёт и эскизный
         проект — бесплатно.
       </p>
     </>

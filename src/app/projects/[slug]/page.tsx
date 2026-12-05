@@ -2,13 +2,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Reveal } from '@/components/layout/Reveal';
 import { SectionHeading } from '@/components/layout/SectionHeading';
 import { LeadForm } from '@/components/forms/LeadForm';
-import { technologies, company } from '@/content/site';
+import { technologies, company, siteUrl } from '@/content/site';
 import { realProjects } from '@/content/projects';
 import { ProjectTabs } from '@/components/projects/ProjectTabs';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { asset } from '@/lib/paths';
 
 export function generateStaticParams() {
@@ -42,7 +43,12 @@ export default async function ProjectPage({
   const p = realProjects.find((x) => x.slug === slug);
   if (!p) notFound();
   const fmt = new Intl.NumberFormat('ru-RU');
-  const tech = technologies.find((t) => p.tech.includes(t.slug as never)) || technologies[0];
+  // Все технологии, по которым можно возвести эту модель (не только первая).
+  const projectTechs = p.tech
+    .map((slug) => technologies.find((t) => t.slug === (slug as never)))
+    .filter((t): t is (typeof technologies)[number] => Boolean(t));
+  const tech = projectTechs[0] || technologies[0];
+  const multiTech = projectTechs.length > 1;
   const related = realProjects
     .filter((x) => x.slug !== p.slug && (x.tech.some((t) => p.tech.includes(t)) || x.sections.some((s) => p.sections.includes(s))))
     .slice(0, 3);
@@ -85,6 +91,8 @@ export default async function ProjectPage({
               <ProjectTabs
                 name={p.name}
                 images={p.images}
+                plans={p.plans}
+                video={p.video}
                 imageAlt={p.imageAlt}
                 area={p.area}
                 features={p.features}
@@ -144,28 +152,96 @@ export default async function ProjectPage({
         </div>
       </section>
 
-      {/* О технологии — спокойный разворот */}
-      <section className="mt-20 border-t border-line py-20 lg:mt-28 lg:py-24" aria-label="О технологии проекта">
+      {/* Технологии строительства — спокойный разворот */}
+      <section
+        className="mt-20 border-t border-line py-20 lg:mt-28 lg:py-24"
+        aria-label="Технологии строительства"
+      >
         <div className="container-x">
           <SectionHeading
-            eyebrow="Технология"
-            title={tech.name}
-            text={tech.short}
+            eyebrow={multiTech ? 'Варианты строительства' : 'Технология'}
+            title={
+              multiTech ? (
+                <>
+                  Эту модель можно возвести{' '}
+                  <span className="italic text-oak">по нескольким технологиям</span>
+                </>
+              ) : (
+                tech.name
+              )
+            }
+            text={
+              multiTech
+                ? 'Конструктив, цена и срок сборки зависят от выбранной технологии — планировка и внешний вид дома остаются теми же. Поможем подобрать вариант под участок, бюджет и сроки.'
+                : tech.short
+            }
           />
-          <div className="mt-10 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-            {tech.features.slice(0, 6).map((f, i) => (
-              <Reveal key={f} delay={i * 50} className="bg-card p-6">
-                <span className="mt-[7px] mb-3 block h-1.5 w-1.5 rounded-full bg-ember" aria-hidden="true" />
-                <p className="text-[14px] leading-relaxed text-graphite/85">{f}</p>
-              </Reveal>
-            ))}
+
+          {/* Все доступные технологии этой модели */}
+          {multiTech && (
+            <div className="mt-10 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+              {projectTechs.map((t, i) => (
+                <Reveal key={t.slug} delay={i * 60} className="flex flex-col bg-card p-6">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-oak">
+                    {i + 1} вариант
+                  </p>
+                  <p className="mt-3 font-display text-[19px] font-medium leading-snug text-graphite">
+                    {t.name}
+                  </p>
+                  <p className="mt-2 flex-1 text-[13.5px] leading-relaxed text-graphite-soft">
+                    {t.short}
+                  </p>
+                  <Link
+                    href={`/technologies#${t.slug}`}
+                    className="group mt-4 inline-flex items-center gap-2 text-[13.5px] font-semibold text-graphite transition-colors hover:text-ember"
+                  >
+                    Подробнее
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          )}
+
+          {/* Подробности по основной технологии модели */}
+          <div className={multiTech ? 'mt-12' : 'mt-10'}>
+            {multiTech && (
+              <p className="mb-6 text-[11px] font-bold uppercase tracking-[0.2em] text-graphite-soft">
+                Что даёт технология «{tech.name}»
+              </p>
+            )}
+            <div className="grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+              {tech.features.slice(0, 6).map((f, i) => (
+                <Reveal key={f} delay={i * 50} className="bg-card p-6">
+                  <span
+                    className="mt-[7px] mb-3 block h-1.5 w-1.5 rounded-full bg-ember"
+                    aria-hidden="true"
+                  />
+                  <p className="text-[14px] leading-relaxed text-graphite/85">{f}</p>
+                </Reveal>
+              ))}
+            </div>
           </div>
-          <Reveal delay={100} className="mt-8">
+
+          {multiTech && (
+            <Reveal delay={100} className="mt-8">
+              <p className="max-w-[720px] text-[13.5px] leading-relaxed text-graphite-soft">
+                Итоговую смету по каждому варианту считаем бесплатно — оставьте заявку, и
+                мы сравним технологии для Вашего участка: стоимость, срок возведения и
+                эксплуатационные расходы.
+              </p>
+            </Reveal>
+          )}
+
+          <Reveal delay={120} className="mt-8">
             <Link
               href={`/technologies#${tech.slug}`}
               className="group inline-flex items-center gap-2 border-b border-graphite/30 pb-1 text-[14px] font-semibold text-graphite transition-colors hover:border-ember hover:text-ember"
             >
-              Подробнее о технологии
+              {multiTech ? 'Все технологии строительства' : 'Подробнее о технологии'}
             </Link>
           </Reveal>
         </div>
@@ -209,6 +285,37 @@ export default async function ProjectPage({
           </div>
         </section>
       )}
+
+      {/* Structured data: товар с ценами и хлебные крошки — невидимый SEO-слой */}
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: `${p.name} — ${p.area} м²`,
+          image: p.images,
+          description: p.description[0],
+          brand: { '@type': 'Brand', name: company.name },
+          offers: p.prices.map((t) => ({
+            '@type': 'Offer',
+            name: t.label,
+            price: t.amount,
+            priceCurrency: 'RUB',
+            availability: 'https://schema.org/InStock',
+            itemCondition: 'https://schema.org/NewCondition',
+          })),
+        }}
+      />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Главная', item: `${siteUrl}/` },
+            { '@type': 'ListItem', position: 2, name: 'Проекты домов', item: `${siteUrl}/projects/` },
+            { '@type': 'ListItem', position: 3, name: p.name, item: `${siteUrl}/projects/${p.slug}/` },
+          ],
+        }}
+      />
     </>
   );
 }

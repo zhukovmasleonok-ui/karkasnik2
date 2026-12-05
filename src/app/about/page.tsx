@@ -3,10 +3,10 @@ import type { Metadata } from 'next';
 import { Check } from 'lucide-react';
 import { SectionHeading } from '@/components/layout/SectionHeading';
 import { Reveal } from '@/components/layout/Reveal';
+import { Certificates } from '@/components/layout/Certificates';
 import { Manifesto } from '@/components/home/sections';
 import { FinalCta } from '@/components/home/FinalCta';
-import { founder, values, pagesMeta, company } from '@/content/site';
-import { asset } from '@/lib/paths';
+import { founder, pagesMeta, company } from '@/content/site';
 
 export const metadata = {
   title: pagesMeta.about.title,
@@ -35,9 +35,9 @@ export default function AboutPage() {
                 <Image
                   src={founder.image}
                   alt={founder.imageAlt}
-                  width={412}
-                  height={528}
-                  className="w-full rounded-sm object-cover"
+                  width={4000}
+                  height={6000}
+                  className="h-auto w-full rounded-sm"
                   loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 40vw"
                 />
@@ -81,28 +81,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mt-16 border-y border-line bg-paper-2/60 py-16 lg:py-20" aria-label="Ценности">
-        <div className="container-x">
-          <SectionHeading
-            eyebrow="Ценности"
-            title={
-              <>
-                Семейный подход к делу —{' '}
-                <span className="italic text-pine">настоящая внутренняя ценность</span>
-              </>
-            }
-          />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {values.map((v, i) => (
-              <Reveal key={v.title} delay={i * 70} className="rounded-sm border border-line bg-card p-6">
-                <p className="font-display text-[20px] font-semibold text-pine">{v.title}</p>
-                <p className="mt-2.5 text-[13.5px] leading-relaxed text-graphite-soft">{v.text}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <Manifesto />
 
       <section className="border-t border-line py-16 lg:py-20" aria-label="Документы">
@@ -116,19 +94,11 @@ export default function AboutPage() {
               </>
             }
           />
-          <div className="mt-10 grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
+          <div className="mt-10 grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-start">
             <Reveal>
-              <Image
-                src={asset('/images/certificates.jpg')}
-                alt="Сертификаты соответствия системы добровольной сертификации"
-                width={1280}
-                height={372}
-                className="rounded-sm border border-line bg-white object-cover"
-                loading="lazy"
-                sizes="(max-width: 1024px) 100vw, 60vw"
-              />
-              <p className="mt-3 text-[12.5px] text-graphite-soft">
-                Сертификаты соответствия системы добровольной сертификации
+              <Certificates />
+              <p className="mt-4 text-[12.5px] leading-relaxed text-graphite-soft">
+                Сканы документов открываются в PDF. Оригиналы предоставляем по запросу.
               </p>
             </Reveal>
             <Reveal delay={100}>

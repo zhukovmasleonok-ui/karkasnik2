@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, Phone, X } from 'lucide-react';
 import { Logo } from './Logo';
+import { SocialIcon } from './SocialIcon';
 import { company, nav } from '@/content/site';
 import { cn } from '@/lib/utils';
 import { openLeadDialog } from '@/components/forms/LeadDialog';
@@ -79,6 +80,21 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
+          {/* Соцсети: маленькие круглые кнопки — переход на ресурсы компании */}
+          <div className="hidden items-center gap-1.5 md:flex" role="list" aria-label="Мы в соцсетях">
+            {company.socials.map((s) => (
+              <a
+                key={s.href}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line text-[10px] font-bold text-graphite/70 transition-colors hover:border-ember hover:text-graphite"
+              >
+                <SocialIcon icon={s.icon} className="h-[18px] w-[18px]" />
+              </a>
+            ))}
+          </div>
           <a
             href={company.phoneHref}
             className="hidden items-center gap-2 whitespace-nowrap text-[15px] font-semibold tracking-wide md:flex lg:text-base"
@@ -158,6 +174,21 @@ export function Header() {
           >
             {company.email}
           </a>
+          {/* Соцсети в мобильном меню */}
+          <div className="mt-2 flex gap-2.5" role="list" aria-label="Мы в соцсетях">
+            {company.socials.map((s) => (
+              <a
+                key={s.href}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#f2ede2]/25 text-[12px] font-bold text-[#f2ede2]/85 transition-colors hover:border-oak-soft hover:text-[#f2ede2]"
+              >
+                <SocialIcon icon={s.icon} className="h-[18px] w-[18px]" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </header>

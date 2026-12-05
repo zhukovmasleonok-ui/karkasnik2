@@ -5,12 +5,13 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, Home } from 'lucide-react
 import { cities, technologies } from '@/content/site';
 import { cn } from '@/lib/utils';
 import { asset } from '@/lib/paths';
+import { sendLead } from '@/lib/lead';
 
 /**
  * Квиз подбора дома — по реальной воронке компании
  * («В каком городе вы планируете строительство?» и т.д.).
- * На GitHub Pages отправка не выполняется (сервера нет) — показываем
- * успех. Место для интеграции отмечено TODO-INTEGRATION ниже.
+ * На GitHub Pages сервера нет — заявка уходит письмом через Web3Forms
+ * (настройка и инструкция — src/lib/lead.ts).
  */
 export function HomeQuiz() {
   const [step, setStep] = useState(0); // 0..2 вопросы, 3 — контакты, 4 — готово
@@ -53,10 +54,20 @@ export function HomeQuiz() {
     setSending(true);
     setServerError('');
     try {
-      // Статический GitHub Pages: серверного API нет, заявка никуда не отправляется.
-      // TODO-INTEGRATION: подключить Telegram-бота / Formspree / Web3Forms — сюда
-      // передавать собранные данные (type: quiz, name, phone, city, technology, area).
-      await new Promise((r) => setTimeout(r, 700)); // имитация отправки
+      // Заявка уходит письмом через Web3Forms (настройка — src/lib/lead.ts).
+      await sendLead({
+        type: 'quiz',
+        source: 'quiz:home-selection',
+        name: name.trim(),
+        phone: phone.trim(),
+        consent,
+        message: 'Заявка из квиза подбора дома',
+        extra: {
+          'Город': chosenCity,
+          'Технология': chosenTech,
+          'Площадь / бюджет': area,
+        },
+      });
       setDone(true);
     } catch {
       setServerError('Не удалось отправить. Попробуйте позвонить.');

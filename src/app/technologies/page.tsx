@@ -1,6 +1,7 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import type { Metadata } from 'next';
-import { Check } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
 import { SectionHeading } from '@/components/layout/SectionHeading';
 import { Reveal } from '@/components/layout/Reveal';
 import { CtaButton } from '@/components/forms/CtaButton';
@@ -52,7 +53,7 @@ export default function TechnologiesPage() {
           <div className="container-x">
             <div className={`grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 ${idx % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''}`}>
               <Reveal className="relative">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
+                <div className="relative aspect-[11/6] overflow-hidden rounded-xl">
                   <Image
                     src={t.image}
                     alt={t.imageAlt}
@@ -121,6 +122,17 @@ export default function TechnologiesPage() {
                   Получить расчёт — {t.name}
                 </CtaButton>
               </div>
+              {(t.slug === 'sip' || t.slug === 'prefab') && (
+                <Link
+                  href={t.slug === 'sip' ? '/sip-paneli-dlya-stroitelstva' : '/karkasnoe-stroitelstvo'}
+                  className="group mt-8 inline-flex items-center gap-2 border-b border-graphite/30 pb-1 text-[14px] font-semibold text-graphite transition-colors hover:border-ember hover:text-ember"
+                >
+                  {t.slug === 'sip'
+                    ? 'СИП-панели: что это, цена, минусы'
+                    : 'Каркасное строительство: технология и цены'}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+              )}
             </Reveal>
 
             {t.slug === 'modular' && (

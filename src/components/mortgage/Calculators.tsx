@@ -143,7 +143,7 @@ export function ConstructionCalculator() {
           {fmt.format(price)} ₽
         </p>
         <p className="mt-1 text-[12.5px] text-[#f2ede2]/70">
-          Расчёт от реальной базы цен компании. Фиксируем стоимость в договоре до 1 декабря.
+          Расчёт от реальной базы цен компании. Фиксируем стоимость в договоре.
         </p>
       </div>
     </div>

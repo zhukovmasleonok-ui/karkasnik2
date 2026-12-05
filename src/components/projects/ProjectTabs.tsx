@@ -3,11 +3,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
+import { Play } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { asset } from '@/lib/paths';
+import { ZoomImage } from '@/components/projects/ZoomImage';
 
 /* ================= Детальная страница проекта: переключение =================
-   Фасады / Планировка / Комплектация — честные вкладки по реальным данным.
+   Фасады / Планировка / Видео / Комплектация — честные вкладки по реальным
+   данным со старого сайта: рендеры модели, планировки по этажам и 3D-облёт.
    Активная вкладка подчёркивается точечным акцентом (EMBER).
 ============================================================================ */
 
@@ -16,6 +19,8 @@ type Tier = { label: string; amount: number };
 export function ProjectTabs({
   name,
   images,
+  plans,
+  video,
   imageAlt,
   area,
   features,
@@ -24,20 +29,21 @@ export function ProjectTabs({
 }: {
   name: string;
   images: string[];
+  plans: string[];
+  video?: string;
   imageAlt: string;
   area: number;
   features: string[];
   prices: Tier[];
   slug: string;
 }) {
-  // images[1] — планировка со старого сайта (png со схемой), остальные — фасады
-  const planImage = images.length > 1 ? images[1] : null;
-  const facadeImages = images.filter((_, i) => i !== 1);
+  const facades = images.length > 0 ? images : [asset('/images/project-sip.jpg')];
 
   const tabs = [
-    { key: 'facade', label: 'Фасады', num: '01' },
-    ...(planImage ? [{ key: 'plan', label: 'Планировка', num: '02' }] : []),
-    { key: 'kit', label: 'Комплектация', num: planImage ? '03' : '02' },
+    { key: 'facade', label: 'Фасады' },
+    ...(plans.length > 0 ? [{ key: 'plan', label: 'Планировка' }] : []),
+    ...(video ? [{ key: 'video', label: 'Видео-тур' }] : []),
+    { key: 'kit', label: 'Комплектация' },
   ] as const;
 
   const [tab, setTab] = useState<(typeof tabs)[number]['key']>('facade');
@@ -47,7 +53,7 @@ export function ProjectTabs({
     <div>
       {/* Вкладки: горизонталь, тонкие линии, спокойная типографика */}
       <div role="tablist" aria-label="Разделы проекта" className="flex border-b border-line">
-        {tabs.map((t) => (
+        {tabs.map((t, i) => (
           <button
             key={t.key}
             role="tab"
@@ -59,7 +65,7 @@ export function ProjectTabs({
             )}
           >
             <span className="hidden font-display text-[15px] font-medium text-oak sm:inline">
-              {t.num}
+              {String(i + 1).padStart(2, '0')}
             </span>
             {t.label}
             <span
@@ -76,19 +82,21 @@ export function ProjectTabs({
       {/* -------- Фасады -------- */}
       {tab === 'facade' && (
         <div role="tabpanel" aria-label="Фасады проекта" className="mt-6">
-          <div className="skeleton relative aspect-[16/10] overflow-hidden rounded-sm">
+          {/* Фасады показываем без увеличения — только фото целиком */}
+          <div className="overflow-hidden rounded-sm border border-line bg-paper-2">
             <Image
-              src={facadeImages[active] || facadeImages[0] || asset('/images/project-sip.jpg')}
+              src={facades[active] || facades[0]}
               alt={`${imageAlt} — вид ${active + 1}`}
-              fill
+              width={1600}
+              height={1200}
               priority
               sizes="(max-width: 1024px) 100vw, 60vw"
-              className="object-cover"
+              className="mx-auto h-auto max-h-[70vh] w-auto max-w-full object-contain"
             />
           </div>
-          {facadeImages.length > 1 && (
+          {facades.length > 1 && (
             <div className="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-5">
-              {facadeImages.map((img, i) => (
+              {facades.map((img, i) => (
                 <button
                   key={img + i}
                   type="button"
@@ -100,34 +108,50 @@ export function ProjectTabs({
                     active === i ? 'ring-2 ring-ember ring-offset-2 ring-offset-paper' : 'opacity-70 hover:opacity-100'
                   )}
                 >
-                  <Image
-                    src={img}
-                    alt=""
-                    fill
-                    sizes="15vw"
-                    className="object-cover"
-                    loading="lazy"
-                  />
+                  <Image src={img} alt="" fill sizes="15vw" className="object-cover" loading="lazy" />
                 </button>
               ))}
             </div>
+          )}
+          {video && (
+            <button
+              type="button"
+              onClick={() => setTab('video')}
+              className="group mt-4 inline-flex items-center gap-2.5 text-[13.5px] font-semibold text-graphite transition-colors hover:text-ember"
+            >
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line text-graphite transition-colors group-hover:border-ember group-hover:text-ember">
+                <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+              Смотреть видео-тур по дому
+            </button>
           )}
         </div>
       )}
 
       {/* -------- Планировка -------- */}
-      {tab === 'plan' && planImage && (
+      {tab === 'plan' && plans.length > 0 && (
         <div role="tabpanel" aria-label="Планировка и состав помещений" className="mt-6">
           <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-            <div className="skeleton relative aspect-[4/3] overflow-hidden rounded-sm border border-line bg-[#faf7f0]">
-              <Image
-                src={planImage}
-                alt={`${name} — планировка, ${area} м²`}
-                fill
-                sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-contain"
-              />
+            <div className={cn('grid gap-4', plans.length > 1 && 'sm:grid-cols-2')}>
+              {plans.map((plan, i) => (
+                <figure key={plan}>
+                  <ZoomImage
+                    src={plan}
+                    alt={`${name} — планировка${plans.length > 1 ? `, ${i === 0 ? '1 этаж' : i === 1 ? '2 этаж' : `этаж ${i + 1}`}` : ''}, ${area} м2`}
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    frameInZoom
+                    className="overflow-hidden rounded-sm border border-line bg-white"
+                    imgClassName={cn('mx-auto object-contain', plans.length > 1 ? 'max-h-[52vh]' : 'max-h-[72vh]')}
+                  />
+                  {plans.length > 1 && (
+                    <figcaption className="mt-2 text-[11px] font-bold uppercase tracking-[0.18em] text-graphite-soft">
+                      {i === 0 ? '1 этаж' : i === 1 ? '2 этаж' : `Этаж ${i + 1}`}
+                    </figcaption>
+                  )}
+                </figure>
+              ))}
             </div>
+
             <div className="rounded-sm border border-line bg-card p-6">
               <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-graphite-soft">
                 Состав помещений
@@ -149,6 +173,29 @@ export function ProjectTabs({
               </p>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* -------- Видео-тур -------- */}
+      {tab === 'video' && video && (
+        <div role="tabpanel" aria-label="Видео-тур по проекту" className="mt-6">
+          <div className="skeleton relative flex aspect-[4/3] max-h-[70vh] items-center justify-center overflow-hidden rounded-sm bg-[#10100e]">
+            <video
+              key={video}
+              className="h-full w-full object-contain"
+              controls
+              playsInline
+              preload="metadata"
+              poster={facades[0]}
+            >
+              <source src={video} type="video/mp4" />
+              Ваш браузер не поддерживает видео.
+            </video>
+          </div>
+          <p className="mt-3 text-[12.5px] leading-relaxed text-graphite-soft">
+            Видео-облёт модели: как дом выглядит снаружи и внутри. Ролик
+            демонстрационный — цвет отделки и мебель обсуждаются индивидуально.
+          </p>
         </div>
       )}
 

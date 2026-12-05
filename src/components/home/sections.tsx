@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Reveal } from '@/components/layout/Reveal';
 import { SectionHeading } from '@/components/layout/SectionHeading';
+import { Certificates } from '@/components/layout/Certificates';
 import { asset } from '@/lib/paths';
 import { realProjects } from '@/content/projects';
 import {
@@ -15,6 +16,7 @@ import {
   trustBullets,
   workSteps,
   faq,
+  certificates,
 } from '@/content/site';
 import {
   Accordion,
@@ -53,17 +55,17 @@ export function Manifesto() {
         {/* Полноширинная пауза-фотография */}
         <Reveal className="mt-20 lg:mt-28">
           <figure>
-            <div className="relative aspect-[16/9] overflow-hidden rounded-sm sm:aspect-[21/9]">
+            <div className="relative mx-auto aspect-[2/3] w-full max-w-[400px] overflow-hidden rounded-sm border border-line sm:max-w-[460px]">
               <Image
                 src={asset('/images/family2.jpg')}
                 alt="Семья дома — семейный подход как внутренняя ценность компании"
                 fill
-                sizes="100vw"
+                sizes="(max-width: 640px) 90vw, 460px"
                 className="object-cover"
                 loading="lazy"
               />
             </div>
-            <figcaption className="mt-3 text-[12.5px] text-graphite-soft">
+            <figcaption className="mt-3 text-center text-[12.5px] text-graphite-soft">
               Дом — это место, где стены помнят тёплые объятия
             </figcaption>
           </figure>
@@ -90,9 +92,11 @@ export function Manifesto() {
             <p className="border-l-2 border-ember/70 pl-6 font-display text-[clamp(26px,3.4vw,40px)] font-medium leading-[1.2] text-graphite">
               {manifesto.final}
             </p>
-            <p className="mt-8 max-w-[420px] text-[14px] leading-relaxed text-graphite-soft">
-              {manifesto.belief}
-            </p>
+            {manifesto.belief && (
+              <p className="mt-8 max-w-[420px] text-[14px] leading-relaxed text-graphite-soft">
+                {manifesto.belief}
+              </p>
+            )}
           </Reveal>
         </div>
       </div>
@@ -104,7 +108,7 @@ export function Manifesto() {
 
 export function Founder() {
   return (
-    <section className="border-y border-line bg-paper-2/50 py-24 lg:py-32" aria-label="Основатель компании">
+    <section id="founder" className="scroll-mt-24 border-y border-line bg-paper-2/50 py-24 lg:py-32" aria-label="Основатель компании">
       <div className="container-x grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         {/* Портрет с подписью — как в журнальном интервью */}
         <Reveal>
@@ -142,7 +146,7 @@ export function Founder() {
           </Reveal>
 
           <div className="mt-12 columns-1 gap-10 text-pretty text-[15px] leading-relaxed text-graphite/85 sm:columns-2 [&>p]:mb-5">
-            {founder.paragraphs.slice(0, 7).map((p, i) => (
+            {founder.paragraphs.map((p, i) => (
               <Reveal key={i} delay={Math.min(i * 40, 160)}>
                 <p>{p}</p>
               </Reveal>
@@ -176,10 +180,10 @@ export function TechnologiesSection() {
             title={
               <>
                 Разные технологии — под разные задачи{' '}
-                <span className="italic text-oak">и формат жизни</span>
+                <span className="italic text-oak"></span>
               </>
             }
-            text="Не навязываем одну технологию всем. Подбираем дом под Ваш участок, задачи, бюджет и то, каким Вы видите свой будущий дом."
+            text="Не навязываем одну технологию всем. Подбираем дом под Ваш участок, задачи, бюджет."
           />
           <Reveal delay={100} className="shrink-0">
             <Link
@@ -198,7 +202,7 @@ export function TechnologiesSection() {
             <Reveal key={t.slug} delay={i * 70} as="div" className="border-b border-line">
               <Link
                 href={`/technologies#${t.slug}`}
-                className="group grid items-center gap-6 py-8 transition-colors lg:grid-cols-[64px_1.1fr_1.3fr_260px] lg:gap-10 lg:py-10"
+                className="group grid items-center gap-6 py-8 transition-colors lg:grid-cols-[64px_1.1fr_1.3fr_340px] lg:gap-10 lg:py-10"
               >
                 <p className="font-display text-[30px] font-medium leading-none text-oak/80">
                   0{i + 1}
@@ -214,13 +218,17 @@ export function TechnologiesSection() {
                 <p className="text-pretty text-[14.5px] leading-relaxed text-graphite-soft">
                   {t.short}
                 </p>
-                <div className="relative aspect-[16/10] overflow-hidden rounded-sm lg:aspect-[4/3]">
+                {/* Фото-коллажи технологий показываем ЦЕЛИКОМ: пропорция 16/9
+                    близка к реальным снимкам (≈1.75–1.84:1), а object-contain
+                    гарантирует, что ни один край и ни одна подпись внутри фото
+                    не срежутся. */}
+                <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-paper-2/50">
                   <Image
                     src={t.image}
                     alt={t.imageAlt}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 260px"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    sizes="(max-width: 1024px) 100vw, 340px"
+                    className="object-contain transition-transform duration-700 group-hover:scale-[1.02]"
                     loading="lazy"
                   />
                   {t.isDemoImage && (
@@ -246,7 +254,7 @@ export function ProcessGallery() {
     >
       <div className="container-x">
         <SectionHeading
-          eyebrow="Процесс"
+          eyebrow="Преимущества"
           title={
             <>
               От каркаса <span className="italic text-oak">до готового дома</span>
@@ -282,21 +290,10 @@ export function ProcessGallery() {
                   {s.tag}
                 </span>
               </div>
-              <figcaption className="mt-4 border-t border-line pt-3">
-                {/* overlayText запечён в самих фотографиях со старого сайта —
-                    чтобы не дублировать, под фото только короткая подпись */}
-                <p className="font-display text-[19px] font-medium text-graphite">{s.caption}</p>
-              </figcaption>
             </figure>
           ))}
         </div>
       </Reveal>
-
-      <div className="container-x mt-8">
-        <p className="text-[13px] text-graphite-soft" aria-hidden="true">
-          ← Листайте ленту — в ней вся наша работа
-        </p>
-      </div>
     </section>
   );
 }
@@ -312,7 +309,7 @@ export function ModelsStrip() {
       <div className="container-x">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            eyebrow="Модели"
+            eyebrow="Проекты"
             title={
               <>
                 27 проектов — от дачного домика{' '}
@@ -342,13 +339,13 @@ export function ModelsStrip() {
               role="listitem"
               className="group w-[250px] sm:w-[300px] lg:w-[330px]"
             >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
+              <div className="skeleton relative aspect-[4/3] overflow-hidden rounded-sm">
                 <Image
                   src={p.images[0] || asset('/images/project-sip.jpg')}
                   alt={p.imageAlt}
                   fill
                   sizes="(max-width: 640px) 75vw, 330px"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  className="object-contain transition-transform duration-700 group-hover:scale-[1.04]"
                   loading="lazy"
                 />
               </div>
@@ -357,7 +354,14 @@ export function ModelsStrip() {
                   {p.name}
                 </h3>
                 <p className="mt-1.5 text-[13px] text-graphite-soft">
-                  {p.area} м² · от {fmt.format(p.minPrice)} ₽ · {p.techNames[0].toLowerCase()}
+                  {p.area} м2 · от {fmt.format(p.minPrice)} ₽
+                </p>
+                <p className="mt-1 text-[12.5px] leading-relaxed text-graphite-soft/85">
+                  {p.techNames.length > 1
+                    ? `Варианты строительства: ${p.techNames
+                        .map((n) => n.replace('Сип', 'СИП').toLowerCase())
+                        .join(', ')}`
+                    : p.techNames[0].replace('Сип', 'СИП').toLowerCase()}
                 </p>
               </div>
             </Link>
@@ -395,11 +399,11 @@ export function Myths() {
           eyebrow="Мифы и реальность"
           title={
             <>
-              О каркасных и СИП-домах говорят{' '}
+              О каркасных и СИП-домах рассказывают{' '}
               <span className="italic text-oak">страшные истории</span>
             </>
           }
-          text="Мы собрали семь самых частых мифов и отвечаем на них спокойно, по существу и без эмоций. Листайте карточки — каждая занимает полминуты."
+          text="Мы собрали семь самых частых мифов и отвечаем на них спокойно, без эмоций. Листайте карточки — каждая занимает полминуты."
         />
       </div>
 
@@ -481,20 +485,13 @@ export function Trust() {
         </div>
 
         <Reveal delay={120}>
-          <figure>
-            <Image
-              src={asset('/images/certificates.jpg')}
-              alt="Сертификаты соответствия системы добровольной сертификации компании"
-              width={1280}
-              height={372}
-              className="w-full rounded-sm border border-line bg-[#faf7f0] object-cover"
-              loading="lazy"
-              sizes="(max-width: 1024px) 100vw, 40vw"
-            />
-            <figcaption className="mt-3 text-[12.5px] text-graphite-soft">
-              Сертификаты соответствия системы добровольной сертификации
-            </figcaption>
-          </figure>
+          <div className="flex items-baseline justify-between gap-3 border-t border-line pt-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-graphite-soft">
+              Сертификаты и декларации
+            </p>
+            <span className="text-[12px] text-graphite-soft/80">{certificates.length} документа</span>
+          </div>
+          <Certificates className="mt-4" />
           <p className="mt-6 border-t border-line pt-4 text-[13.5px] leading-relaxed text-graphite-soft">
             Ипотека и материнский капитал — с документами поможем:{' '}
             <Link

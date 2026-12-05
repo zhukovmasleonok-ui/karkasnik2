@@ -42,8 +42,10 @@ export default function KomplektaciiPage() {
                 className={
                   'flex flex-col rounded-sm border p-7 ' +
                   (i === 2
-                    ? 'border-pine bg-night text-[#f2ede2]'
-                    : 'border-line bg-card')
+                    ? 'border-pine bg-[linear-gradient(165deg,#3b3329_0%,#26211b_55%,#26211b_100%)] text-[#f2ede2]'
+                    : i === 1
+                      ? 'border-[#d9c9ac] bg-[linear-gradient(90deg,#efe7d6_0%,#dbcbae_100%)]'
+                      : 'border-line bg-[linear-gradient(180deg,#f6f2e9_0%,#efe7d6_100%)]')
                 }
               >
                 <p
@@ -52,7 +54,7 @@ export default function KomplektaciiPage() {
                     (i === 2 ? 'text-[#c9b48a]' : 'text-oak')
                   }
                 >
-                  {c.n} · {c.name}
+                  {c.n} · {c.name} («{c.stage}»)
                 </p>
                 <h2
                   className={
@@ -95,9 +97,9 @@ export default function KomplektaciiPage() {
                     className="w-full"
                     payload={{
                       type: 'consult',
-                      title: `Уточнить стоимость комплектации «${c.name}»`,
+                      title: `Уточнить стоимость комплектации «${c.name}» («${c.stage}»)`,
                       submitLabel: 'Узнать условия',
-                      message: `Интересует комплектация «${c.name}»`,
+                      message: `Интересует комплектация «${c.name}» («${c.stage}»)`,
                     }}
                   >
                     Узнать условия
@@ -106,14 +108,6 @@ export default function KomplektaciiPage() {
               </Reveal>
             ))}
           </div>
-
-          <p className="mt-8 rounded-sm border border-line bg-card px-5 py-4 text-[13.5px] leading-relaxed text-graphite-soft">
-            Один и тот же проект можно построить в любой из трёх комплектаций — цены на
-            странице каждого проекта: «черновая», «предчистовая» и «под ключ».
-            В стоимость уже входит доставка (в радиусе 100 км от производственной базы в
-            г. Симферополь), сборка и проживание бригады. Для бань размером до 6×6 м с
-            мансардой радиус доставки увеличен до 250 км.
-          </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-sm border border-pine/30 bg-paper-2/60 p-6">
             <p className="max-w-[640px] text-[15px] leading-relaxed text-graphite">

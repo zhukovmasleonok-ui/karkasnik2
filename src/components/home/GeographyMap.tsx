@@ -17,8 +17,9 @@ import { asset } from '@/lib/paths';
  *  1. База — PNG-рельеф с прозрачностью (karta-geografiya.png со старого сайта),
  *     он органично ложится на кремовую «бумагу» без рамок и подложек.
  *  2. Метки позиционируются в процентах ПОД ЭТУ конкретную проекцию рельефа:
- *     координаты подобраны вручную по реальной географии (Тарханкут слева,
- *     Керчь справа, Южный берег вдоль гор) и калибровались по скриншотам.
+ *     координаты перенесены ТОЧЬ-В-ТОЧЬ из карты объектов старого сайта
+ *     строяткрымчане.рф (плагин Pointify). Рельеф там — тот же файл, что и здесь
+ *     (karta-geografiya.png), поэтому проценты совпадают попиксельно.
  *  3. Метка — не иконка, а круглое фото объекта (как на старом сайте):
  *     на тач-экранах клик выбирает объект, карточка под картой всегда
  *     показывает активную точку — hover не является единственным способом
@@ -39,24 +40,29 @@ type MapObject = {
 };
 
 export const mapObjects: MapObject[] = [
-  // Ялта — три объекта, разлёт внутри кластера, чтобы круглые метки не слипались
-  { anchor: 'obj-1', image: asset('/images/portfolio/obj-1-1.jpg'), title: 'СИП-дом «под ключ» с перголой', location: 'г. Ялта', x: 41.5, y: 80 },
-  { anchor: 'obj-2', image: asset('/images/portfolio/obj-2-1.jpg'), title: 'СИП-дом с террасой', location: 'г. Ялта', x: 45.5, y: 83 },
-  { anchor: 'obj-7', image: asset('/images/portfolio/obj-7-1.jpg'), title: 'СИП-дом с террасами и балконом', location: 'г. Ялта', x: 37.5, y: 82.5 },
-  // Западное побережье и Тарханкут — координаты калибровались по рельефу
-  { anchor: 'obj-3', image: asset('/images/portfolio/obj-3-1.jpg'), title: 'СИП-дом с террасой', location: 'с. Орловка', x: 23.5, y: 61.5 },
-  { anchor: 'obj-4', image: asset('/images/portfolio/obj-4-1.jpg'), title: 'А-фрейм по технологии «Префаб»', location: 'пгт. Черноморское, с. Громово', x: 13, y: 44.5 },
-  { anchor: 'obj-6', image: asset('/images/portfolio/obj-6-1.jpg'), title: 'Модульный дом «Префаб» с террасой', location: 'пгт. Черноморское', x: 7.5, y: 41 },
+  // Ялта — три объекта; координаты перенесены из карты объектов старого сайта (Pointify)
+  { anchor: 'obj-1', image: asset('/images/portfolio/obj-1-1.jpg'), title: 'СИП-дом «под ключ» с перголой', location: 'г. Ялта', x: 43.5, y: 87 },
+  { anchor: 'obj-2', image: asset('/images/portfolio/obj-2-1.jpg'), title: 'СИП-дом с террасой', location: 'г. Ялта', x: 40.5, y: 82 },
+  { anchor: 'obj-7', image: asset('/images/portfolio/obj-7-1.jpg'), title: 'СИП-дом с террасами и балконом', location: 'г. Ялта', x: 40, y: 90 },
+  // Западное побережье и Тарханкут
+  { anchor: 'obj-3', image: asset('/images/portfolio/obj-3-1.jpg'), title: 'СИП-дом с террасой «под ключ»', location: 'с. Орловка', x: 30, y: 68 },
+  { anchor: 'obj-4', image: asset('/images/portfolio/obj-4-1.jpg'), title: 'А-фрейм по технологии «Префаб»', location: 'пгт. Черноморское, с. Громово', x: 12, y: 45 },
+  { anchor: 'obj-6', image: asset('/images/portfolio/obj-6-1.jpg'), title: 'Модульный дом «Префаб» с террасой', location: 'пгт. Черноморское', x: 10, y: 35 },
   // Севастополь и окрестности
-  { anchor: 'obj-9', image: asset('/images/portfolio/obj-9-1.jpg'), title: 'СИП-дом в предчистовой отделке', location: 'п. Любимовка', x: 26, y: 65 },
-  { anchor: 'obj-10', image: asset('/images/portfolio/obj-10-1.jpg'), title: 'Пристройка-мастерская', location: 'г. Севастополь', x: 28.5, y: 68 },
-  { anchor: 'obj-13', image: asset('/images/portfolio/obj-13-1.jpg'), title: 'Каркасная надстройка «Префаб»', location: 'г. Севастополь', x: 31, y: 72.5 },
-  // Бахчисарайский район — предгорья
-  { anchor: 'obj-8', image: asset('/images/portfolio/obj-8-1.jpg'), title: 'СИП-дом «под ключ»', location: 'с. Каменское', x: 30.5, y: 52.5 },
+  { anchor: 'obj-9', image: asset('/images/portfolio/obj-9-1.jpg'), title: 'СИП-дом в предчистовой отделке', location: 'п. Любимовка', x: 29, y: 77 },
+  { anchor: 'obj-10', image: asset('/images/portfolio/obj-10-1.jpg'), title: 'Пристройка-мастерская', location: 'г. Севастополь', x: 29.5, y: 85 },
+  { anchor: 'obj-13', image: asset('/images/portfolio/obj-13-1.jpg'), title: 'Каркасная надстройка «Префаб»', location: 'г. Севастополь', x: 26, y: 82 },
+  // Центр и предгорья
+  { anchor: 'obj-8', image: asset('/images/portfolio/obj-8-1.jpg'), title: 'СИП-дом «под ключ»', location: 'с. Каменское', x: 72, y: 52 },
+  { anchor: 'obj-14', image: asset('/images/portfolio/obj-14-2.jpg'), title: 'Дом с террасой по индивидуальному проекту', location: 'с. Кочергино', x: 33.5, y: 62 },
+  { anchor: 'obj-15', image: asset('/images/portfolio/obj-krasnogvardeyskoye-banya.jpg'), title: 'Модульная баня «Префаб»', location: 'п. Красногвардейское', x: 45, y: 40 },
+  { anchor: 'obj-16', image: asset('/images/portfolio/obj-krasnogvardeyskoye-sip.jpg'), title: 'СИП-дом «под ключ»', location: 'п. Красногвардейское', x: 48.5, y: 40 },
+  { anchor: 'obj-17', image: asset('/images/portfolio/obj-plotinnoe-modul.jpg'), title: 'Модульный дом «Префаб»', location: 'с. Плотинное', x: 38, y: 73 },
+  { anchor: 'obj-18', image: asset('/images/portfolio/obj-simferopol-sip.jpg'), title: 'СИП-дом в черновой отделке', location: 'г. Симферополь', x: 38, y: 64 },
   // Керчь — три объекта на востоке полуострова
-  { anchor: 'obj-5', image: asset('/images/portfolio/obj-5-1.jpg'), title: 'СИП-дом с фасадом', location: 'г. Керчь', x: 94.5, y: 51 },
-  { anchor: 'obj-11', image: asset('/images/portfolio/obj-11-1.jpg'), title: 'СИП-надстройка (2-й этаж)', location: 'г. Керчь', x: 92, y: 56 },
-  { anchor: 'obj-12', image: asset('/images/portfolio/obj-12-1.jpg'), title: 'СИП-дом в черновой отделке', location: 'г. Керчь', x: 89, y: 60.5 },
+  { anchor: 'obj-5', image: asset('/images/portfolio/obj-15-1.jpg'), title: 'СИП-дом 56 м² с фасадом', location: 'г. Керчь', x: 93, y: 53 },
+  { anchor: 'obj-11', image: asset('/images/portfolio/obj-11-1.jpg'), title: 'СИП-надстройка (2-й этаж)', location: 'г. Керчь', x: 89.5, y: 50 },
+  { anchor: 'obj-12', image: asset('/images/portfolio/obj-12-1.jpg'), title: 'СИП-дом в черновой отделке', location: 'г. Керчь', x: 93, y: 45 },
 ];
 
 export function GeographyMap() {
