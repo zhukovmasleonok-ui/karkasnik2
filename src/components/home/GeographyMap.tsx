@@ -79,7 +79,7 @@ export function GeographyMap() {
           eyebrow="География"
           title={
             <>
-              Строим по всему Крыму —{' '}
+              Строим по всему Крыму&nbsp;—{' '}
               <span className="italic text-oak">от Тарханкута до Керчи</span>
             </>
           }

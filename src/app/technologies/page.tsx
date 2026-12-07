@@ -22,8 +22,8 @@ export default function TechnologiesPage() {
             eyebrow="Технологии"
             title={
               <>
-                Разные технологии строительства — под разные задачи{' '}
-                <span className="italic text-pine">и формат жизни</span>
+                Разные технологии строительства&nbsp;—{' '}
+                <span className="italic text-oak">под разные задачи и формат жизни</span>
               </>
             }
             text="Не навязываем одну технологию всем. Подбираем дом под Ваш участок, бюджет, сроки и то, каким Вы видите свой будущий дом. Честно рассказываем про состав панелей, каркаса и модулей — без сложных строительных терминов."
@@ -78,7 +78,7 @@ export default function TechnologiesPage() {
                 </div>
               </Reveal>
 
-              <div>
+              <div className="min-w-0">
                 <Reveal>
                   <p className="mb-2 text-[12px] font-bold uppercase tracking-[0.22em] text-oak">
                     Технология {String(idx + 1).padStart(2, '0')}
@@ -102,14 +102,26 @@ export default function TechnologiesPage() {
 
             <Reveal delay={100} className="mt-10">
               <h3 className="font-display text-[22px] font-semibold text-graphite">{t.advTitle}</h3>
-              <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {t.features.map((f, i) => (
-                  <Reveal key={f} delay={i * 40} as="li" className="flex items-start gap-3 rounded-sm border border-line bg-card p-4">
-                    <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-pine" strokeWidth={2.4} aria-hidden="true" />
-                    <span className="text-[13.5px] leading-relaxed text-graphite/85">{f}</span>
-                  </Reveal>
-                ))}
-              </ul>
+              {t.features.length > 0 && (
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {t.features.map((f, i) => (
+                    <Reveal key={f} delay={i * 40} as="li" className="flex items-start gap-3 rounded-sm border border-line bg-card p-4">
+                      <Check className="mt-0.5 h-4.5 w-4.5 shrink-0 text-pine" strokeWidth={2.4} aria-hidden="true" />
+                      <span className="text-[13.5px] leading-relaxed text-graphite/85">{f}</span>
+                    </Reveal>
+                  ))}
+                </ul>
+              )}
+              {t.details && t.details.length > 0 && (
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {t.details.map((d, i) => (
+                    <Reveal key={d.title} delay={i * 40} as="li" className="rounded-sm border border-line bg-card p-5">
+                      <p className="font-display text-[17px] font-semibold text-graphite">{d.title}</p>
+                      <p className="mt-1.5 text-[13.5px] leading-relaxed text-graphite/85">{d.text}</p>
+                    </Reveal>
+                  ))}
+                </ul>
+              )}
               <div className="mt-8">
                 <CtaButton
                   payload={{
@@ -179,8 +191,8 @@ export default function TechnologiesPage() {
             eyebrow="Развеиваем мифы"
             title={
               <>
-                Мифы о СИП-панельных и каркасных домах —{' '}
-                <span className="italic text-pine">разбираем честно</span>
+                Мифы о СИП-панельных и каркасных домах&nbsp;—{' '}
+                <span className="italic text-oak">разбираем честно</span>
               </>
             }
             text="О каркасном и СИП-домостроении ходит много страшилок. Важно понимать: все они не соответствуют действительности и — результат недостатка информации или предвзятого отношения к технологиям. Отвечаем по фактам."

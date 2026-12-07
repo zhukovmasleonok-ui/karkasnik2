@@ -16,7 +16,7 @@ export function FinalCta() {
             Первый шаг
           </p>
           <h2 className="text-balance font-display text-[clamp(30px,4.6vw,52px)] font-medium leading-[1.08] text-graphite">
-            Начнём с разговора —{' '}
+            Начнём с разговора{' '}
             <span className="italic text-oak">без обязательств</span>
           </h2>
           <p className="mt-6 max-w-[520px] text-pretty text-[16px] leading-relaxed text-graphite-soft">

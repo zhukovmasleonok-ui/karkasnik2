@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   reactStrictMode: false,
+  // Dev-сервер открывают и по 127.0.0.1, и по localhost — разрешаем оба,
+  // иначе Next блокирует /_next/hmr и страница грузится не полностью.
+  allowedDevOrigins: ["127.0.0.1", "localhost"],
 };
 
 export default nextConfig;

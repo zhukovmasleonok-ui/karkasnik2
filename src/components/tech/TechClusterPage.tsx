@@ -50,12 +50,12 @@ export function TechClusterPage({ which }: { which: 'sip' | 'prefab' }) {
               isSip ? (
                 <>
                   Строительство домов из{' '}
-                  <span className="italic text-pine">СИП-панелей</span> в Крыму
+                  <span className="italic text-oak">СИП-панелей</span> в Крыму
                 </>
               ) : (
                 <>
                   Каркасное строительство{' '}
-                  <span className="italic text-pine">домов в Крыму</span>
+                  <span className="italic text-oak">домов в Крыму</span>
                 </>
               )
             }
@@ -78,12 +78,12 @@ export function TechClusterPage({ which }: { which: 'sip' | 'prefab' }) {
                 isSip ? (
                   <>
                     Что такое СИП-панели{' '}
-                    <span className="italic text-pine">для строительства</span>
+                    <span className="italic text-oak">для строительства</span>
                   </>
                 ) : (
                   <>
                     Технология{' '}
-                    <span className="italic text-pine">каркасного строительства</span>
+                    <span className="italic text-oak">каркасного строительства</span>
                   </>
                 )
               }
@@ -101,7 +101,7 @@ export function TechClusterPage({ which }: { which: 'sip' | 'prefab' }) {
             <ul className="mt-4 space-y-3">
               <li className="flex items-start gap-3 text-[14.5px] text-graphite/85">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-pine" strokeWidth={2.4} aria-hidden="true" />
-                {isSip ? 'Срок возведения — до 20 дней, круглогодично' : 'Срок изготовления — до 30 дней, сборка на участке за несколько дней'}
+                {isSip ? 'Срок возведения — до 20 дней, круглогодично' : 'Срок изготовления — до 20 дней, сборка на участке за несколько дней'}
               </li>
               <li className="flex items-start gap-3 text-[14.5px] text-graphite/85">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-pine" strokeWidth={2.4} aria-hidden="true" />
@@ -130,12 +130,12 @@ export function TechClusterPage({ which }: { which: 'sip' | 'prefab' }) {
               isSip ? (
                 <>
                   Сколько стоит строительство{' '}
-                  <span className="italic text-pine">из СИП-панелей</span>
+                  <span className="italic text-oak">из СИП-панелей</span>
                 </>
               ) : (
                 <>
                   Сколько стоит{' '}
-                  <span className="italic text-pine">каркасный дом</span>
+                  <span className="italic text-oak">каркасный дом</span>
                 </>
               )
             }
@@ -176,7 +176,7 @@ export function TechClusterPage({ which }: { which: 'sip' | 'prefab' }) {
               </tbody>
             </table>
             <p className="border-t border-line bg-oak-soft/30 px-5 py-3 text-[12.5px] leading-relaxed text-graphite-soft">
-              В цену включены доставка в радиусе 100 км от базы, сборка, проживание бригады.
+              В цену включены сборка и проживание бригады.
               Итоговую смету по Вашему участку посчитаем бесплатно — это без обязательств.
             </p>
           </Reveal>
@@ -199,7 +199,7 @@ export function TechClusterPage({ which }: { which: 'sip' | 'prefab' }) {
             eyebrow="Честно"
             title={
               <>
-                Плюсы <span className="italic text-pine">и минусы</span>
+                Плюсы <span className="italic text-oak">и минусы</span>
               </>
             }
             text="Разбираем по фактам. Как у любой технологии, результат зависит от качества материала и дисциплины монтажа."
@@ -241,19 +241,19 @@ export function TechClusterPage({ which }: { which: 'sip' | 'prefab' }) {
                 isSip ? (
                   <>
                     СИП-панельный дом{' '}
-                    <span className="italic text-pine">«под ключ»</span>
+                    <span className="italic text-oak">«под ключ»</span>
                   </>
                 ) : (
                   <>
                     Каркасный дом{' '}
-                    <span className="italic text-pine">«под ключ»</span>
+                    <span className="italic text-oak">«под ключ»</span>
                   </>
                 )
               }
               text={
                 isSip
                   ? 'Заказать СИП-панельный дом «под ключ» — значит получить готовый для жизни дом от фундамента до чистовой отделки: натяжные потолки, плитка, двери, сантехника. Просто расставьте мебель.'
-                  : 'Заказать каркасный дом «под ключ» — получить тёплый, энергоэффективный дом с готовым интерьером. Проект изготавливается на производстве до 30 дней и собирается на участке за несколько дней.'
+                  : 'Заказать каркасный дом «под ключ» — получить тёплый, энергоэффективный дом с готовым интерьером. Проект изготавливается на производстве до 20 дней и собирается на участке за несколько дней.'
               }
             />
             <CtaButton

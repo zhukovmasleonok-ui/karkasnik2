@@ -129,9 +129,6 @@ export default async function ProjectPage({
                     </div>
                   ))}
                 </div>
-                <p className="mt-4 text-[12.5px] leading-relaxed text-graphite-soft">
-                  {company.deliveryRadius}
-                </p>
 
                 <div className="mt-6 border-t border-line pt-6">
                   <p className="mb-4 font-display text-[20px] font-medium leading-snug text-graphite">

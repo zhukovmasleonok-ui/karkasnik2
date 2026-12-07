@@ -36,6 +36,14 @@ env:
   # NEXT_PUBLIC_* подставляется и в клиентские бандлы — так asset() в
   # компонентах знает префикс. Для сайта в корне (<логин>.github.io) — удалить.
   NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+  # Ключ Web3Forms — заявки с форм уходят письмом на почту владельца сайта.
+  # Добавить один раз: Settings → Secrets and variables → Actions →
+  # New repository secret, имя WEB3FORMS_KEY, значение — Access Key с web3forms.com.
+  # Пока секрет пустой, формы на сайте будут показывать ошибку отправки.
+  NEXT_PUBLIC_WEB3FORMS_KEY: ${{ secrets.WEB3FORMS_KEY }}
+  # Telegram-дубль заявок. Секреты TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID.
+  NEXT_PUBLIC_TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  NEXT_PUBLIC_TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
 
 jobs:
   build:

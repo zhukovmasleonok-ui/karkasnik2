@@ -22,8 +22,7 @@ export default function AboutPage() {
             eyebrow="О компании"
             title={
               <>
-                Кто строит дом — тот строит счастье:{' '}
-                <span className="italic text-pine">знакомьтесь</span>
+                Знакомьтесь: <span className="italic text-oak">Кто строит дом&nbsp;— тот строит «счастье»</span>
               </>
             }
             text="«Строят Крымчане» — компания по деревянному домостроительству, созданная и успешно развивающаяся на территории Республики Крым."
@@ -90,7 +89,7 @@ export default function AboutPage() {
             title={
               <>
                 Сертификаты{' '}
-                <span className="italic text-pine">и аккредитации</span>
+                <span className="italic text-oak">и аккредитации</span>
               </>
             }
           />

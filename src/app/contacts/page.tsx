@@ -21,7 +21,7 @@ export default function ContactsPage() {
             title={
               <>
                 Давайте обсудим{' '}
-                <span className="italic text-pine">Ваш будущий дом</span>
+                <span className="italic text-oak">Ваш будущий дом</span>
               </>
             }
             text="Позвоните, напишите или оставьте заявку — консультируем бесплатно, выезжаем на участок по всей территории Крыма."
@@ -59,9 +59,6 @@ export default function ContactsPage() {
                   <MapPin className="h-5 w-5 text-oak" strokeWidth={1.8} aria-hidden="true" />
                   <p className="mt-3 text-[12px] uppercase tracking-[0.1em] text-graphite-soft">Производство</p>
                   <p className="mt-1 text-[15px] font-semibold text-graphite">{company.productionBase}</p>
-                  <p className="mt-1 text-[12px] text-graphite-soft">
-                    Доставка включена в радиусе 100 км (бани до 6×6 м с мансардой — до 250 км)
-                  </p>
                 </div>
               </Reveal>
 
@@ -127,8 +124,11 @@ export default function ContactsPage() {
 
             <Reveal delay={120} className="rounded-sm border border-line bg-card p-6 shadow-[0_24px_70px_-45px_rgba(15,42,21,0.4)] sm:p-8 lg:sticky lg:top-28 lg:self-start">
               <h2 className="font-display text-[24px] font-semibold text-graphite">Написать нам</h2>
-              <p className="mb-6 mt-2 text-[13.5px] leading-relaxed text-graphite-soft">
-                Отвечаем в рабочее время. Для срочных вопросов звоните: {company.phone}
+              <p className="mt-2 text-[13.5px] leading-relaxed text-graphite-soft">
+                Отвечаем в рабочее время.
+              </p>
+              <p className="mb-6 mt-1 text-[13.5px] leading-relaxed text-graphite-soft">
+                Для срочных вопросов звоните: {company.phone}
               </p>
               <LeadForm
                 type="contact"

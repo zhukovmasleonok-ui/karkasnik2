@@ -25,8 +25,8 @@ export default function PortfolioPage() {
             eyebrow="Портфолио"
             title={
               <>
-                Построенные объекты —{' '}
-                <span className="italic text-pine">в разных городах Крыма</span>
+                Построенные объекты&nbsp;—{' '}
+                <span className="italic text-oak">в разных городах Крыма</span>
               </>
             }
             text="СИП-панельные и каркасные дома, модули, надстройки и пристройки — от «черновой» до отделки «под ключ». Приглашаем на экскурсии по производству или объекту — лучше один раз увидеть."
@@ -110,7 +110,7 @@ export default function PortfolioPage() {
               eyebrow="Отзывы"
               title={
                 <>
-                  Что говорят <span className="italic text-pine">заказчики</span>
+                  Что говорят <span className="italic text-oak">заказчики</span>
                 </>
               }
               text="Настоящие отзывы с площадок-источников (Авито и др.) по нашим построенным объектам."
@@ -147,7 +147,7 @@ export default function PortfolioPage() {
             eyebrow="Производство"
             title={
               <>
-                Как мы <span className="italic text-pine">строим</span>
+                Как мы <span className="italic text-oak">строим</span>
               </>
             }
             text="Фотографии с наших площадок и производства: каркасы камерной сушки, монтаж «Префаб», дома на сложных участках и отделка «под ключ»."
@@ -196,7 +196,7 @@ export default function PortfolioPage() {
               title={
                 <>
                   Экскурсии на производство{' '}
-                  <span className="italic text-pine">и готовые объекты</span>
+                  <span className="italic text-oak">и готовые объекты</span>
                 </>
               }
               text="Приглашаем на производство и проводим экскурсии на строящихся или готовых объектах, чтобы Вы могли оценить качество и задать интересующие вопросы. Консультируем, выезжаем на участок, предоставляем сметный расчёт и эскизный проект бесплатно."

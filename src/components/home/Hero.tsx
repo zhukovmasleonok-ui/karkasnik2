@@ -28,13 +28,14 @@ export function Hero() {
                 {company.tagline}
               </p>
               <h1 className="text-balance font-display text-[clamp(44px,8vw,96px)] font-medium leading-[1.02]">
-                Кто строит дом —{' '}
+                Кто строит дом&nbsp;—{' '}
                 <span className="italic text-oak-soft">тот строит счастье</span>
               </h1>
               {/* Подзаголовок из макета (правка 01.12) — Hero блок не трогаем */}
               <p className="mt-8 max-w-[560px] text-pretty text-[17px] leading-relaxed text-[#e9e2d2]/90 sm:text-[18px]">
-                СИП-панельные, каркасные и модульные дома «под ключ» в Крыму и Севастополе —
-                от 1 миллиона рублей. Спокойно, честно и по-домашнему — от первого разговора
+                СИП-панельные, каркасные и модульные дома «под ключ» в Крыму и Севастополе от 1 миллиона рублей.
+                <br />
+                Спокойно, честно и по-домашнему от первого разговора
                 до ключей.
               </p>
             </Reveal>
@@ -85,7 +86,7 @@ export function KeyFacts() {
   const items = [
     { price: 'от 650 000 ₽', area: '15 м²', name: 'модульный дом', term: 'до 20 дней' },
     { price: 'от 1 500 000 ₽', area: '30 м²', name: 'СИП-панельный дом', term: 'до 20 дней' },
-    { price: 'от 1 500 000 ₽', area: '30 м²', name: 'каркасный дом по технологии «Префаб»', term: 'до 30 дней' },
+    { price: 'от 1 500 000 ₽', area: '30 м²', name: 'каркасный дом по технологии «Префаб»', term: 'до 20 дней' },
   ];
   return (
     <section aria-label="Ключевые факты" className="border-b border-line">

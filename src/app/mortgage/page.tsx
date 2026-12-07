@@ -8,6 +8,7 @@ import {
 } from '@/components/mortgage/Calculators';
 import { FinalCta } from '@/components/home/FinalCta';
 import { company, pagesMeta } from '@/content/site';
+import { matCapitalBenefits } from '@/content/special';
 import { Landmark, FileCheck2, Gift, Percent } from 'lucide-react';
 
 export const metadata = {
@@ -48,7 +49,7 @@ export default function MortgagePage() {
             title={
               <>
                 Договор. Материнский капитал.{' '}
-                <span className="italic text-pine">Ипотека</span>
+                <span className="italic text-oak">Ипотека</span>
               </>
             }
             text="Мечта о собственном доме не должна ждать. Мы аккредитованы в Сбербанке, ВТБ и ДОМ.РФ. Принимаем материнский капитал, предлагаем гибкие условия оплаты и фиксируем цену в договоре."
@@ -62,6 +63,51 @@ export default function MortgagePage() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Материнский капитал — на дом Вашей мечты */}
+      <section className="border-t border-line bg-paper py-12 lg:py-16" aria-label="Материнский капитал">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow="Материнский капитал"
+            title={
+              <>
+                Материнский капитал&nbsp;— <span className="italic text-oak">на дом Вашей мечты</span>
+              </>
+            }
+            text="Создание семейного очага — это одно из самых важных событий в жизни каждой семьи. Мы понимаем это и хотим помочь сделать этот шаг максимально комфортным. Строительство Вашего дома стало ещё доступнее благодаря использованию материнского капитала."
+          />
+
+          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {matCapitalBenefits.map((b, i) => (
+              <Reveal key={b.title} delay={(i % 3) * 70} className="rounded-sm border border-line bg-card p-5">
+                <p className="font-display text-[17px] font-semibold text-graphite">{b.title}</p>
+                <p className="mt-1.5 text-[13.5px] leading-relaxed text-graphite-soft">{b.text}</p>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal className="mt-8 flex flex-col gap-5 rounded-sm border border-oak/35 bg-oak-soft/35 p-6 lg:flex-row lg:items-center lg:justify-between lg:p-8">
+            <p className="max-w-[620px] text-pretty text-[15px] leading-relaxed text-graphite">
+              Материнский капитал — это не только льгота, но и реальный инструмент для улучшения
+              жилищных условий. Получите бесплатную консультацию по использованию материнского
+              капитала для строительства дома.
+            </p>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center lg:shrink-0">
+              <CtaButton
+                variant="ink"
+                payload={{
+                  type: 'mortgage',
+                  title: 'Консультация по материнскому капиталу',
+                  message: 'Хочу консультацию по использованию материнского капитала для строительства дома',
+                  submitLabel: 'Получить консультацию',
+                }}
+              >
+                Получить консультацию
+              </CtaButton>
+            </div>
+          </Reveal>
         </div>
       </section>
 

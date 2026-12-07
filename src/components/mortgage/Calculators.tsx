@@ -56,14 +56,14 @@ function Slider({
 export function ConstructionCalculator() {
   const [tech, setTech] = useState<'sip' | 'prefab' | 'modular'>('sip');
   const [area, setArea] = useState(60);
-  const [config, setConfig] = useState(1.25); // комплектация: базовая 1.0 / с отделкой 1.25 / под ключ 1.45
+  const [config, setConfig] = useState(1.28); // комплектация: базовая 1.0 / с отделкой 1.28 / под ключ 1.54 (реальные коэффициенты из прайса)
 
   const price = useMemo(() => Math.round((costPerSqm[tech] * area * config) / 1000) * 1000, [tech, area, config]);
 
   const configs = [
     { key: 1.0, label: 'Базовая' },
-    { key: 1.25, label: 'С отделкой' },
-    { key: 1.45, label: '«Под ключ»' },
+    { key: 1.28, label: 'С отделкой' },
+    { key: 1.54, label: '«Под ключ»' },
   ];
 
   return (
@@ -153,7 +153,7 @@ export function ConstructionCalculator() {
 /* ---------- Ипотечный калькулятор ---------- */
 
 export function MortgageCalculator() {
-  const [price, setPrice] = useState(2_000_000);
+  const [price, setPrice] = useState(2_600_000);
   const [downPct, setDownPct] = useState(20);
   const [years, setYears] = useState(15);
   const [rate, setRate] = useState(demoRates.base);
@@ -208,8 +208,8 @@ export function MortgageCalculator() {
           id="m-price"
           label="Стоимость дома"
           value={price}
-          min={650_000}
-          max={8_000_000}
+          min={1_000_000}
+          max={8_500_000}
           step={50_000}
           onChange={setPrice}
           format={(v) => `${fmt.format(v)} ₽`}

@@ -10,10 +10,7 @@ export function Partners() {
   return (
     <section className="border-t border-line py-12 lg:py-14" aria-label="Партнёры и поставщики">
       <div className="container-x">
-        <p className="text-center text-[11.5px] font-bold uppercase tracking-[0.22em] text-graphite-soft">
-          Наши партнёры и поставщики
-        </p>
-        <Reveal className="mt-8 flex flex-wrap items-center justify-center gap-x-14 gap-y-8">
+        <Reveal className="flex flex-wrap items-center justify-center gap-x-14 gap-y-8">
           {partners.map((p) => (
             <div
               key={p.name}

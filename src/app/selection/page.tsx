@@ -19,8 +19,8 @@ export default function SelectionPage() {
             eyebrow="Подбор"
             title={
               <>
-                Подберём дом за 4 шага —{' '}
-                <span className="italic text-pine">под Ваш участок и бюджет</span>
+                Подберём дом за 4 шага&nbsp;—{' '}
+                <span className="italic text-oak">под Ваш участок и бюджет</span>
               </>
             }
             text="Ответьте на несколько вопросов — и мы подготовим персональное предложение со сметным расчётом и эскизным проектом. Это бесплатно и ни к чему не обязывает."
@@ -40,7 +40,7 @@ export default function SelectionPage() {
               title={
                 <>
                   Что Вы получите{' '}
-                  <span className="italic text-pine">после подбора</span>
+                  <span className="italic text-oak">после подбора</span>
                 </>
               }
               text="Мы не навязываем одну технологию всем: подбираем дом под Ваши задачи, бюджет и участок, а затем предлагаем посмотреть качество вживую."

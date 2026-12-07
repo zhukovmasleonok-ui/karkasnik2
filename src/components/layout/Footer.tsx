@@ -42,6 +42,17 @@ export function Footer() {
                 </a>
               ))}
             </div>
+
+            {/* Карта — профиль организации в Яндекс.Картах */}
+            <div className="mt-6 overflow-hidden rounded-sm border border-line bg-card">
+              <iframe
+                title="Строят Крымчане — Яндекс.Карты"
+                src={company.mapEmbedUrl}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-[200px] w-full"
+              />
+            </div>
           </div>
 
           {/* Навигация */}

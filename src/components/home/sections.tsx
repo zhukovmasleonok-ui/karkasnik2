@@ -41,62 +41,52 @@ export function Manifesto() {
           }
         />
 
-        {/* Большие паузы между мыслями — текст проявляется неспешно */}
-        <div className="mt-16 max-w-[680px] space-y-12 lg:mt-24">
-          {manifesto.paragraphs.slice(0, 4).map((p, i) => (
-            <Reveal key={i} delay={i * 60}>
-              <p className="text-pretty font-display text-[clamp(20px,2.4vw,28px)] font-medium leading-[1.35] text-graphite/90">
-                {p}
-              </p>
-            </Reveal>
-          ))}
-        </div>
-
-        {/* Полноширинная пауза-фотография */}
-        <Reveal className="mt-20 lg:mt-28">
-          <figure>
-            <div className="relative mx-auto aspect-[2/3] w-full max-w-[400px] overflow-hidden rounded-sm border border-line sm:max-w-[460px]">
-              <Image
-                src={asset('/images/family2.jpg')}
-                alt="Семья дома — семейный подход как внутренняя ценность компании"
-                fill
-                sizes="(max-width: 640px) 90vw, 460px"
-                className="object-cover"
-                loading="lazy"
-              />
-            </div>
-            <figcaption className="mt-3 text-center text-[12.5px] text-graphite-soft">
-              Дом — это место, где стены помнят тёплые объятия
-            </figcaption>
-          </figure>
-        </Reveal>
-
-        <div className="mt-20 grid gap-14 lg:mt-28 lg:grid-cols-[1fr_1fr] lg:gap-20">
-          <div className="space-y-8 text-pretty text-[15.5px] leading-relaxed text-graphite-soft">
-            {manifesto.paragraphs.slice(4).map((p, i) => (
-              <Reveal key={i} delay={i * 50}>
+        {/* Текст секции единым шрифтом — как текст о руководителе; фото справа */}
+        <div className="mt-16 grid gap-14 lg:mt-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-16">
+          <div className="space-y-4 text-pretty text-[15.5px] leading-relaxed text-graphite/85">
+            {manifesto.paragraphs.map((p, i) => (
+              <Reveal key={i} delay={Math.min(i * 40, 160)}>
                 <p>{p}</p>
               </Reveal>
             ))}
-            <Reveal>
-              <div className="space-y-4">
-                {manifesto.closing.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
+            {manifesto.closing.length > 0 && (
+              <Reveal delay={140}>
+                <div className="space-y-4">
+                  {manifesto.closing.map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+                </div>
+              </Reveal>
+            )}
+            <Reveal delay={180}>
+              <p>{manifesto.final}</p>
             </Reveal>
+            {manifesto.belief && (
+              <Reveal delay={220}>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-graphite-soft">
+                  {manifesto.belief}
+                </p>
+              </Reveal>
+            )}
           </div>
 
-          {/* Финальный жест секции — крупный serif-станс */}
-          <Reveal delay={120} className="lg:pt-6">
-            <p className="border-l-2 border-ember/70 pl-6 font-display text-[clamp(26px,3.4vw,40px)] font-medium leading-[1.2] text-graphite">
-              {manifesto.final}
-            </p>
-            {manifesto.belief && (
-              <p className="mt-8 max-w-[420px] text-[14px] leading-relaxed text-graphite-soft">
-                {manifesto.belief}
-              </p>
-            )}
+          {/* Семейное фото — выше, справа от текста, как в блоке о руководителе */}
+          <Reveal delay={120}>
+            <figure className="lg:sticky lg:top-28">
+              <div className="relative aspect-[2/3] w-full overflow-hidden rounded-sm border border-line">
+                <Image
+                  src={asset('/images/family2.jpg')}
+                  alt="Семья дома — семейный подход как внутренняя ценность компании"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="mt-3 text-center text-[12.5px] text-graphite-soft">
+                Дом — это место, где стены помнят тёплые объятия
+              </figcaption>
+            </figure>
           </Reveal>
         </div>
       </div>
@@ -260,7 +250,7 @@ export function ProcessGallery() {
               От каркаса <span className="italic text-oak">до готового дома</span>
             </>
           }
-          text="Пока на участке закладывается фундамент, дом уже рождается на производстве — в сухом отапливаемом цеху, под контролем наших бригад. Дальше — сборка как конструктор и отделка любой сложности."
+          text="Пока на участке закладывается фундамент, дом уже рождается на производстве — в сухом отапливаемом цеху, под контролем наших специалистов. Дальше — сборка как конструктор и отделка любой сложности."
         />
       </div>
 
