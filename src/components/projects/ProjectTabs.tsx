@@ -16,6 +16,13 @@ import { ZoomImage } from '@/components/projects/ZoomImage';
 
 type Tier = { label: string; amount: number };
 
+function tierTitle(label: string) {
+  if (/чернов/i.test(label)) return '«Черновая» отделка';
+  if (/предчист/i.test(label)) return '«Предчистовая» отделка';
+  if (/под\s*ключ/i.test(label)) return 'Отделка «под ключ»';
+  return label.replace(/Цена в ["«]?|Цена ["«]?|["»]/g, '');
+}
+
 export function ProjectTabs({
   name,
   images,
@@ -24,6 +31,7 @@ export function ProjectTabs({
   imageAlt,
   area,
   features,
+  featuresPerFloor,
   prices,
   slug,
 }: {
@@ -34,6 +42,7 @@ export function ProjectTabs({
   imageAlt: string;
   area: number;
   features: string[];
+  featuresPerFloor?: string[];
   prices: Tier[];
   slug: string;
 }) {
@@ -167,6 +176,24 @@ export function ProjectTabs({
                   </li>
                 ))}
               </ul>
+              {featuresPerFloor && featuresPerFloor.length > 0 && (
+                <div className="mt-4">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-graphite-soft">
+                    На каждом этаже
+                  </p>
+                  <ul className="mt-2.5 space-y-2.5">
+                    {featuresPerFloor.map((f) => (
+                      <li
+                        key={f}
+                        className="flex items-start gap-3 border-b border-line pb-2.5 text-[14px] leading-relaxed text-graphite/85 last:border-0"
+                      >
+                        <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ember" aria-hidden="true" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <p className="mt-5 text-[12.5px] leading-relaxed text-graphite-soft">
                 Планировку можно адаптировать под Ваш участок и образ жизни —
                 обсудим на бесплатной консультации.
@@ -209,10 +236,10 @@ export function ProjectTabs({
                 <div key={tier.label} className="flex flex-col rounded-sm border border-line bg-card p-6">
                   <p className="font-display text-[15px] text-oak">0{i + 1}</p>
                   <h3 className="mt-3 font-display text-[20px] font-medium leading-snug text-graphite">
-                    {tier.label.replace(/Цена в ["«]?|Цена ["«]?|["»]/g, '')}
+                    {tierTitle(tier.label)}
                   </h3>
                   <p className="mt-2 font-display text-[22px] font-semibold text-graphite">
-                    {new Intl.NumberFormat('ru-RU').format(tier.amount)} ₽
+                    от {new Intl.NumberFormat('ru-RU').format(tier.amount)} ₽
                   </p>
                   <p className="mt-3 flex-1 text-[13.5px] leading-relaxed text-graphite-soft">
                     {i === 0 &&

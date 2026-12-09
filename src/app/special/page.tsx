@@ -147,6 +147,13 @@ export default function SpecialPage() {
             </div>
           </Reveal>
 
+          <Reveal className="mt-8 rounded-sm border border-line bg-card p-7 lg:p-10">
+            <p className="max-w-[640px] text-pretty text-[15px] leading-relaxed text-graphite-soft">
+              Мы позаботимся о Вашем доме, чтобы вы могли спокойно служить Родине. Узнайте
+              подробности и получите персональное предложение.
+            </p>
+          </Reveal>
+
           <Reveal delay={80} className="mt-8 text-center">
             <CtaButton
               variant="ember"
@@ -160,18 +167,6 @@ export default function SpecialPage() {
             >
               Получить персональное предложение
             </CtaButton>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Закрывающая мысль */}
-      <section className="py-14 lg:py-18" aria-label="Закрывающая мысль">
-        <div className="container-x">
-          <Reveal className="rounded-sm border border-line bg-card p-7 lg:p-10">
-            <p className="max-w-[640px] text-pretty text-[15px] leading-relaxed text-graphite-soft">
-              Мы позаботимся о Вашем доме, чтобы вы могли спокойно служить Родине. Узнайте
-              подробности и получите персональное предложение.
-            </p>
           </Reveal>
         </div>
       </section>

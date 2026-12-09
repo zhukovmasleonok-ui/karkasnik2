@@ -18,15 +18,16 @@ export default function AboutPage() {
     <>
       <section className="pt-14 lg:pt-20" aria-label="О компании">
         <div className="container-x">
-          <SectionHeading
-            eyebrow="О компании"
-            title={
-              <>
-                Знакомьтесь: <span className="italic text-oak">Кто строит дом&nbsp;— тот строит «счастье»</span>
-              </>
-            }
-            text="«Строят Крымчане» — компания по деревянному домостроительству, созданная и успешно развивающаяся на территории Республики Крым."
-          />
+          <SectionHeading eyebrow="О компании" title="Знакомьтесь:" />
+          <Reveal delay={80} className="mt-5">
+            <p className="font-display text-[clamp(30px,4.6vw,52px)] font-medium italic leading-[1.08] text-oak lg:whitespace-nowrap">
+              Кто строит дом&nbsp;— тот строит «счастье»
+            </p>
+            <p className="mt-5 max-w-[760px] text-pretty text-[16px] leading-relaxed text-graphite-soft">
+              «Строят Крымчане» — компания по деревянному домостроительству, созданная и успешно
+              развивающаяся на территории Республики Крым.
+            </p>
+          </Reveal>
 
           <div className="mt-12 grid gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
             <Reveal>

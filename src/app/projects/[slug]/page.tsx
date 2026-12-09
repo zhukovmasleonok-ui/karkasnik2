@@ -12,6 +12,13 @@ import { ProjectTabs } from '@/components/projects/ProjectTabs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { asset } from '@/lib/paths';
 
+function tierTitle(label: string) {
+  if (/чернов/i.test(label)) return '«Черновая» отделка';
+  if (/предчист/i.test(label)) return '«Предчистовая» отделка';
+  if (/под\s*ключ/i.test(label)) return 'Отделка «под ключ»';
+  return label.replace(/Цена в ["«]?|Цена ["«]?|["»]/g, '');
+}
+
 export function generateStaticParams() {
   return realProjects.map((p) => ({ slug: p.slug }));
 }
@@ -96,6 +103,7 @@ export default async function ProjectPage({
                 imageAlt={p.imageAlt}
                 area={p.area}
                 features={p.features}
+                featuresPerFloor={p.featuresPerFloor}
                 prices={p.prices}
                 slug={p.slug}
               />
@@ -121,10 +129,10 @@ export default async function ProjectPage({
                       className="flex items-baseline justify-between gap-3 border-b border-line py-3.5 first:pt-0 last:border-0"
                     >
                       <span className="text-[13.5px] leading-snug text-graphite/85">
-                        {tier.label.replace(/Цена в ["«]?|Цена ["«]?|["»]/g, '')}
+                        {tierTitle(tier.label)}
                       </span>
                       <span className="whitespace-nowrap font-display text-[17px] font-semibold text-graphite">
-                        {fmt.format(tier.amount)} ₽
+                        от {fmt.format(tier.amount)} ₽
                       </span>
                     </div>
                   ))}

@@ -169,8 +169,9 @@ export function TechnologiesSection() {
             eyebrow="Технологии"
             title={
               <>
-                Разные технологии — под разные задачи{' '}
-                <span className="italic text-oak"></span>
+                Разные технологии&nbsp;—
+                <br />
+                <span className="italic text-oak">под разные задачи</span>
               </>
             }
             text="Не навязываем одну технологию всем. Подбираем дом под Ваш участок, задачи, бюджет."

@@ -51,7 +51,7 @@ export default function TechnologiesPage() {
           aria-label={t.name}
         >
           <div className="container-x">
-            <div className={`grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 ${idx % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''}`}>
+            <div className={`mb-8 lg:mb-6 lg:w-[44%] ${idx % 2 === 1 ? 'lg:float-right lg:ml-16' : 'lg:float-left lg:mr-16'}`}>
               <Reveal className="relative">
                 <div className="relative aspect-[11/6] overflow-hidden rounded-xl">
                   <Image
@@ -77,30 +77,30 @@ export default function TechnologiesPage() {
                   </div>
                 </div>
               </Reveal>
+            </div>
 
-              <div className="min-w-0">
-                <Reveal>
-                  <p className="mb-2 text-[12px] font-bold uppercase tracking-[0.22em] text-oak">
-                    Технология {String(idx + 1).padStart(2, '0')}
-                  </p>
-                  <h2 className="text-balance font-display text-[clamp(26px,3.6vw,40px)] font-medium leading-[1.14] text-graphite">
-                    {t.name}
-                  </h2>
-                  <p className="mt-4 text-[16px] font-medium leading-relaxed text-pine-deep">
-                    {t.cardNote}
-                  </p>
-                </Reveal>
-                <div className="mt-6 space-y-4 text-pretty text-[15px] leading-relaxed text-graphite/85">
-                  {t.description.map((d, i) => (
-                    <Reveal key={i} delay={i * 60}>
-                      <p>{d}</p>
-                    </Reveal>
-                  ))}
-                </div>
+            <div className="min-w-0">
+              <Reveal>
+                <p className="mb-2 text-[12px] font-bold uppercase tracking-[0.22em] text-oak">
+                  Технология {String(idx + 1).padStart(2, '0')}
+                </p>
+                <h2 className="text-balance font-display text-[clamp(26px,3.6vw,40px)] font-medium leading-[1.14] text-graphite">
+                  {t.name}
+                </h2>
+                <p className="mt-4 text-[16px] font-medium leading-relaxed text-pine-deep">
+                  {t.cardNote}
+                </p>
+              </Reveal>
+              <div className="mt-6 space-y-4 text-pretty text-[15px] leading-relaxed text-graphite/85">
+                {t.description.map((d, i) => (
+                  <Reveal key={i} delay={i * 60}>
+                    <p>{d}</p>
+                  </Reveal>
+                ))}
               </div>
             </div>
 
-            <Reveal delay={100} className="mt-10">
+            <Reveal delay={100} className="mt-10 clear-both">
               <h3 className="font-display text-[22px] font-semibold text-graphite">{t.advTitle}</h3>
               {t.features.length > 0 && (
                 <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -167,7 +167,7 @@ export default function TechnologiesPage() {
                       <tr key={r.area} className={`bg-card ${i % 2 === 1 ? 'bg-paper-2/60' : ''}`}>
                         <td className="px-5 py-3.5 text-[15px] font-semibold text-graphite">{r.area} м²</td>
                         <td className="px-5 py-3.5 text-[15px] font-semibold text-pine">
-                          {new Intl.NumberFormat('ru-RU').format(r.price)} ₽
+                          от {new Intl.NumberFormat('ru-RU').format(r.price)} ₽
                         </td>
                         <td className="px-5 py-3.5 text-[13px] text-graphite-soft">+ фундамент и доставка</td>
                       </tr>
