@@ -42,7 +42,7 @@ function Slider({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-line accent-[#e86a33]"
+        className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-line accent-[#355741]"
         aria-valuemin={min}
         aria-valuemax={max}
         aria-valuenow={value}

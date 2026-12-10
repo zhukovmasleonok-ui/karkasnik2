@@ -66,7 +66,7 @@ export function Hero() {
                   'Оставьте контакты — перезвоним в рабочее время и ответим на все вопросы. Сметный расчёт и эскизный проект — бесплатно.',
                 submitLabel: 'Отправить заявку',
               }}
-              className="min-h-[56px] gap-3 rounded-sm border border-[#f2ede2] bg-[#f2ede2] px-8 text-[12.5px] font-bold uppercase tracking-[0.16em] text-graphite shadow-[0_18px_44px_-22px_rgba(0,0,0,0.65)] hover:border-white hover:bg-white"
+              className="min-h-[56px] gap-3 rounded-sm border border-ember bg-ember px-8 text-[12.5px] font-bold uppercase tracking-[0.16em] text-white shadow-[0_18px_44px_-22px_rgba(0,0,0,0.65)] hover:border-pine-deep hover:bg-pine-deep"
             >
               Оформить заказ
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

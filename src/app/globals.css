@@ -5,9 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ================= Дизайн-система «Строят Крымчане» — Kōzōwood =========
-   Спокойный, тактильный, землистый визуальный язык: тёплая кремовая
-   «бумага», глубокий графитово-коричневый текст, детали — мох и глина.
-   Единственный точечный акцент (ARDENA) — тёплый оранжевый #E86A33:
+   Спокойный, тактильный визуальный язык: белая «бумага», глубокий
+   графитово-зелёный текст, детали — мох и глина.
+   Единственный точечный акцент (ARDENA) — хвойный зелёный #355741:
    он не заливает фоны и появляется только на ключевых действиях.
    Все цвета, отступы и радиусы — через CSS-переменные.
 ======================================================================== */
@@ -48,7 +48,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   /* Землистые брендовые токены */
-  --color-pine: var(--pine);          /* графитовый «чернильный» (кнопки/ссылки) */
+  --color-pine: var(--pine);          /* хвойный зелёный (кнопки/ссылки) */
   --color-pine-deep: var(--pine-deep);
   --color-pine-ink: var(--pine-ink);  /* тёмная кора — тёмные секции */
   --color-paper: var(--paper);
@@ -75,62 +75,63 @@
   --font-display: "Cormorant", "Playfair Display", Georgia, serif;
   --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
 
-  /* Kōzōwood: земля, лес, глина */
-  --paper: #f2ede2;        /* тёплый кремовый — базовый фон */
-  --paper-2: #e9e2d2;      /* светлый песок — плашки и альтернаты */
-  --graphite: #2c2620;     /* глубокий графитово-коричневый — текст */
-  --graphite-soft: #75695b;/* вторичный тёплый серо-коричневый */
-  --pine: #2c2620;         /* «чернильный» графит — кнопки, сильные ссылки */
-  --pine-deep: #1f1b16;
-  --pine-ink: #26211b;     /* кора — тёмные секции */
-  --night: #26211b;
-  --bark: #3e3529;         /* обожжённое дерево */
-  --moss: #6f7a58;         /* мох */
-  --oak: #b3876a;          /* глина — мягкие детали */
-  --oak-soft: #d9c9ac;     /* светлая глина */
-  --ember: #e86a33;        /* ARDENA: крымское солнце — точечный акцент */
-  --line: #d9d0bd;         /* hairline-разделители */
+  /* Лес, камень, шалфей: белая бумага, хвойный зелёный акцент */
+  --paper: #ffffff;        /* чистый белый — базовый фон */
+  --paper-2: #f6f2eb;      /* тёплый песок — плашки и альтернаты */
+  --graphite: #292d2a;     /* графитово-зелёный — текст */
+  --graphite-soft: #62645f;/* вторичный тёплый серо-зелёный */
+  --pine: #355741;         /* «хвойный» зелёный — кнопки, сильные ссылки */
+  --pine-deep: #2a4a36;
+  --pine-ink: #252a26;     /* тёмные секции */
+  --night: #252a26;
+  --bark: #a67c52;         /* тёплая кора */
+  --moss: #4a6b53;         /* мох */
+  --oak: #a67c52;          /* глина — мягкие детали */
+  --oak-soft: #cbb894;     /* светлая глина */
+  --clay: #a67c52;         /* глина — вторичные детали */
+  --ember: #355741;        /* ARDENA: хвойный зелёный — точечный акцент */
+  --line: #e4e2dc;         /* hairline-разделители */
 
   /* shadcn-переменные */
-  --background: #f2ede2;
-  --foreground: #2c2620;
-  --card: #f6f2e9;
-  --card-foreground: #2c2620;
-  --popover: #f6f2e9;
-  --popover-foreground: #2c2620;
-  --primary: #2c2620;
-  --primary-foreground: #f2ede2;
-  --secondary: #e9e2d2;
-  --secondary-foreground: #2c2620;
-  --muted: #e9e2d2;
-  --muted-foreground: #75695b;
-  --accent: #e9e2d2;
-  --accent-foreground: #2c2620;
+  --background: #ffffff;
+  --foreground: #292d2a;
+  --card: #ffffff;
+  --card-foreground: #292d2a;
+  --popover: #ffffff;
+  --popover-foreground: #292d2a;
+  --primary: #355741;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f2eb;
+  --secondary-foreground: #292d2a;
+  --muted: #f6f2eb;
+  --muted-foreground: #62645f;
+  --accent: #f6f2eb;
+  --accent-foreground: #292d2a;
   --destructive: #a13a2c;
-  --border: #d9d0bd;
-  --input: #d9d0bd;
-  --ring: #e86a33;
+  --border: #e4e2dc;
+  --input: #e4e2dc;
+  --ring: #355741;
 }
 
 .dark {
-  --background: #26211b;
-  --foreground: #f2ede2;
-  --card: #332c24;
-  --card-foreground: #f2ede2;
-  --popover: #332c24;
-  --popover-foreground: #f2ede2;
-  --primary: #e9e2d2;
-  --primary-foreground: #26211b;
-  --secondary: #332c24;
-  --secondary-foreground: #f2ede2;
-  --muted: #332c24;
-  --muted-foreground: #b3a893;
-  --accent: #3e3529;
-  --accent-foreground: #f2ede2;
+  --background: #252a26;
+  --foreground: #f6f2eb;
+  --card: #2e342f;
+  --card-foreground: #f6f2eb;
+  --popover: #2e342f;
+  --popover-foreground: #f6f2eb;
+  --primary: #f6f2eb;
+  --primary-foreground: #252a26;
+  --secondary: #2e342f;
+  --secondary-foreground: #f6f2eb;
+  --muted: #2e342f;
+  --muted-foreground: #b3b6ac;
+  --accent: #355741;
+  --accent-foreground: #f6f2eb;
   --destructive: #e07a6b;
-  --border: #443b30;
-  --input: #443b30;
-  --ring: #e86a33;
+  --border: #3b423c;
+  --input: #3b423c;
+  --ring: #4a6b53;
 }
 
 @layer base {

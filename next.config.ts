@@ -14,7 +14,8 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   trailingSlash: true,
   typescript: {
-    ignoreBuildErrors: true,
+    // Проверка типов при сборке: tsc проходит чисто, ошибки не должны уезжать в деплой
+    ignoreBuildErrors: false,
   },
   reactStrictMode: false,
   // Dev-сервер открывают и по 127.0.0.1, и по localhost — разрешаем оба,

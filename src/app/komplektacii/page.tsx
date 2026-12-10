@@ -42,16 +42,16 @@ export default function KomplektaciiPage() {
                 className={
                   'flex flex-col rounded-sm border p-7 ' +
                   (i === 2
-                    ? 'border-pine bg-[linear-gradient(165deg,#3b3329_0%,#26211b_55%,#26211b_100%)] text-[#f2ede2]'
+                    ? 'border-pine bg-[linear-gradient(165deg,#3c5a48_0%,#2a4a36_55%,#203829_100%)] text-[#f2ede2]'
                     : i === 1
-                      ? 'border-[#d9c9ac] bg-[linear-gradient(90deg,#efe7d6_0%,#dbcbae_100%)]'
-                      : 'border-line bg-[linear-gradient(180deg,#f6f2e9_0%,#efe7d6_100%)]')
+                      ? 'border-[#a9c6af] bg-[linear-gradient(90deg,#e8f1e9_0%,#c4d9c8_100%)]'
+                      : 'border-line bg-[linear-gradient(180deg,#ffffff_0%,#f6f2eb_100%)]')
                 }
               >
                 <p
                   className={
                     'text-[12px] font-bold uppercase tracking-[0.2em] ' +
-                    (i === 2 ? 'text-[#c9b48a]' : 'text-oak')
+                    (i === 2 ? 'text-[#cbb894]' : 'text-oak')
                   }
                 >
                   {c.n} · {c.name} («{c.stage}»)
@@ -76,7 +76,7 @@ export default function KomplektaciiPage() {
                   {c.includes.map((inc) => (
                     <li key={inc} className="flex items-start gap-2.5">
                       <Check
-                        className={'mt-0.5 h-4 w-4 shrink-0 ' + (i === 2 ? 'text-[#c9b48a]' : 'text-pine')}
+                        className={'mt-0.5 h-4 w-4 shrink-0 ' + (i === 2 ? 'text-[#cbb894]' : 'text-pine')}
                         strokeWidth={2.4}
                         aria-hidden="true"
                       />

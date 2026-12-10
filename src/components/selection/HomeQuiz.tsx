@@ -318,7 +318,7 @@ export function HomeQuiz() {
                 type="checkbox"
                 checked={consent}
                 onChange={(e) => setConsent(e.target.checked)}
-                className="mt-0.5 h-4.5 w-4.5 shrink-0 rounded-sm border-line accent-[#e86a33]"
+                className="mt-0.5 h-4.5 w-4.5 shrink-0 rounded-sm border-line accent-[#355741]"
               />
               <span>
                 Согласен(на) на{' '}

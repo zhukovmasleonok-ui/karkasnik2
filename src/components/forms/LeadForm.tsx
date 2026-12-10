@@ -101,7 +101,7 @@ export function LeadForm({
   }
 
   const inputCls =
-    'w-full rounded-sm border bg-[#faf7f0] px-4 py-3 text-[15px] text-graphite placeholder:text-graphite-soft/60 transition-colors focus:border-ember focus:outline-none focus:ring-2 focus:ring-ember/20 aria-[invalid=true]:border-destructive';
+    'w-full rounded-sm border bg-[#fffdf9] px-4 py-3 text-[15px] text-graphite placeholder:text-graphite-soft/60 transition-colors focus:border-ember focus:outline-none focus:ring-2 focus:ring-ember/20 aria-[invalid=true]:border-destructive';
 
   return (
     <form onSubmit={onSubmit} className={cn('flex flex-col gap-4', className)} noValidate>
@@ -193,7 +193,7 @@ export function LeadForm({
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
             aria-invalid={!!errors.consent}
-            className="mt-0.5 h-4.5 w-4.5 shrink-0 rounded-sm border-line accent-[#e86a33]"
+            className="mt-0.5 h-4.5 w-4.5 shrink-0 rounded-sm border-line accent-[#355741]"
           />
           <span>
             Согласен(на) на{' '}

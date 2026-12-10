@@ -71,7 +71,7 @@ export default function SpecialPage() {
       </section>
 
       {/* Военнослужащим: особые условия и три программы */}
-      <section className="border-t border-line bg-[linear-gradient(90deg,#EFE7D6_0%,#DBCBAE_100%)] py-14 lg:py-20" aria-label="Особые условия для военнослужащих">
+      <section className="border-t border-line bg-[linear-gradient(90deg,#e8f1e9_0%,#c4d9c8_100%)] py-14 lg:py-20" aria-label="Особые условия для военнослужащих">
         <div className="container-x">
           <SectionHeading
             eyebrow="Военнослужащим"

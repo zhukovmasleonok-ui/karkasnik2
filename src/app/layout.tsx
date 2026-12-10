@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#2c2620',
+  themeColor: '#292d2a',
 };
 
 export default function RootLayout({
@@ -53,6 +53,29 @@ export default function RootLayout({
   return (
     <html lang="ru" suppressHydrationWarning>
       <body className="flex min-h-screen flex-col antialiased">
+        {/* Критичные ресурсы первого экрана: постер героя и основные начертания шрифтов */}
+        <link rel="preload" as="image" href={asset('/images/hero-poster.jpg')} fetchPriority="high" />
+        <link
+          rel="preload"
+          as="font"
+          type="font/woff2"
+          href={asset('/fonts/manrope-normal-cyrillic.woff2')}
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          as="font"
+          type="font/woff2"
+          href={asset('/fonts/cormorant-normal-cyrillic.woff2')}
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          as="font"
+          type="font/woff2"
+          href={asset('/fonts/cormorant-italic-cyrillic.woff2')}
+          crossOrigin="anonymous"
+        />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-ember focus:px-4 focus:py-2 focus:text-[#f2ede2]"
